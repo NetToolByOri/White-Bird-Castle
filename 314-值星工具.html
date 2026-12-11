@@ -8,7 +8,7 @@
      不用過問我。
      純註解修改也算。
      ==================== -->
-<meta name="version" content="3.14">
+<meta name="version" content="3.20">
 
 <!-- ====================
      Framework Version
@@ -17,7 +17,7 @@
 <meta name="framework-version" content="none">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>值星工具 4.01｜S1–S8 密集版</title>
+<title>值星工具 4.07｜臨時事故點名</title>
 <style>
 :root{
   --bg:#f4f4f1; --panel:#fff; --line:#c9c9c3; --text:#202020; --muted:#6b6b67;
@@ -199,6 +199,18 @@ body{background:var(--bg);color:var(--text)}
 #lineImportModal .sheet{background:var(--panel);color:var(--text);width:min(100%,800px);max-height:92vh}#lineImportText{display:block;width:100%;box-sizing:border-box;min-height:90px;height:min(28vh,210px);padding:8px;background:#161d26;color:#f0f3f7;border:1px solid var(--line);border-radius:5px;resize:vertical}#lineImportText::placeholder{color:#95a6b7}#lineImportModal .linePreviewRow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr) minmax(0,1.15fr) 52px;gap:3px;align-items:center;padding:3px 0;flex-wrap:nowrap}#lineImportModal .linePreviewRow>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}#lineImportModal .linePreviewRow>select{box-sizing:border-box;min-width:0;max-width:none;width:100%;height:30px;background:#2b3540;color:#eaf1f6;border:1px solid #526171;border-radius:4px;font-size:11px;padding:1px}#lineImportModal .linePreviewRow>button{box-sizing:border-box;min-width:0;width:52px;padding:3px 0;font-size:10px;white-space:nowrap}#lineImportModal .linePreviewRow select:has(option:first-child:checked){border-color:#d8ac48;color:#ffe3a2}.rollSection[hidden]{display:none}
 .field-alert-guard{background:#6b3036!important;color:#ffe8ea!important}.field-alert-duty{background:#b8464b!important;color:#fff!important}.field-alert-watch,.person-alert-watch{background:#9447b7!important;color:#fff!important}.field-alert-standby{background:#573477!important;color:#fff!important}.field-alert-blue{background:#28517b!important;color:#fff!important}.field-alert-callable{background:#996322!important;color:#fff2da!important}.field-alert-absent{background:#30343b!important;color:#fff!important}
 #dutyAnnualModal{align-items:stretch;z-index:70}#dutyAnnualModal .sheet{width:100vw;max-width:none;max-height:100dvh;height:100dvh;border-radius:0;padding:0;display:flex;flex-direction:column;background:#19212a;color:#e8eef5}#dutyAnnualModal .sheetHead{flex:0 0 auto;padding:8px;background:#243140}#dutyAnnualModal .sheetHead small{font-size:11px;color:#aebdcb}#dutyAnnualModal .dutyAnnualControls{flex:0 0 auto;padding:5px 7px;background:#202b37;border-bottom:1px solid #405064;display:flex;flex-wrap:wrap;align-items:center;gap:4px}#dutyAnnualModal .dutyAnnualControls label{display:flex;align-items:center;gap:2px;font-size:11px;white-space:nowrap}#dutyAnnualYear{width:61px}#dutyAnnualScope{width:80px}#dutyAnnualSize{width:66px}#dutyAnnualModal .dutyAnnualControls input,#dutyAnnualModal .dutyAnnualControls select{height:29px;background:#16212d;color:#e8eef5;border:1px solid #506479;border-radius:5px;padding:2px}#dutyAnnualModal .dutyAnnualLegend{display:flex;gap:3px;overflow-x:auto;width:100%;white-space:nowrap}#dutyAnnualModal .dutyAnnualLegend span{padding:2px 5px;border-radius:3px;font-size:10px}#dutyAnnualModal .dutyAnnualLegend .guard,.dutyAnnualTag.guard{background:#315477;color:#e4f4ff}#dutyAnnualModal .dutyAnnualLegend .hard,.dutyAnnualTag.hard{background:#8b5133;color:#fff0de}#dutyAnnualModal .dutyAnnualLegend .agent,.dutyAnnualTag.agent{background:#7d6a35;color:#fff6da}#dutyAnnualModal .dutyAnnualLegend .watch,.dutyAnnualTag.watch{background:#714c8d;color:#f5eaff}#dutyAnnualModal .dutyAnnualLegend .island{background:#315f45;color:#e5ffe9}#dutyAnnualModal .dutyAnnualLegend .away{background:#070b0e;color:#d2dbe3}.dutyAnnualMonths{display:flex;gap:2px;width:100%;overflow-x:auto}.dutyAnnualMonths button{min-width:32px;height:27px;padding:2px 5px}.dutyAnnualCanvas{overflow:auto;flex:1;overscroll-behavior:contain;--year-w:46px;--year-h:31px;--year-name:74px;--year-font:10px}#dutyAnnualModal[data-size="1"] .dutyAnnualCanvas{--year-w:30px;--year-h:23px;--year-name:57px;--year-font:7px}#dutyAnnualModal[data-size="2"] .dutyAnnualCanvas{--year-w:38px;--year-h:27px;--year-name:64px;--year-font:8px}#dutyAnnualModal[data-size="3"] .dutyAnnualCanvas{--year-w:46px;--year-h:31px;--year-name:74px;--year-font:10px}#dutyAnnualModal[data-size="4"] .dutyAnnualCanvas{--year-w:62px;--year-h:43px;--year-name:88px;--year-font:13px}.dutyAnnualTable{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-size:var(--year-font)}.dutyAnnualTable th,.dutyAnnualTable td{box-sizing:border-box;width:var(--year-w);min-width:var(--year-w);max-width:var(--year-w);height:var(--year-h);padding:0;border-right:1px solid #435162;border-bottom:1px solid #435162;text-align:center}.dutyAnnualTable thead th{position:sticky;top:0;z-index:2;background:#2a3c50;color:#eaf2ff}.dutyAnnualTable .annualName{position:sticky;left:0;z-index:3;width:var(--year-name);min-width:var(--year-name);max-width:var(--year-name);padding:0 2px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#2a3c50}.dutyAnnualTable thead .annualName{z-index:4}.dutyAnnualTable td.stay{background:#3c4652}.dutyAnnualTable td.island{background:#315f45}.dutyAnnualTable td.away{background:#080c11}.dutyAnnualTable td button{width:100%;height:100%;padding:1px;border:0;background:transparent;color:#eaf2ff;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:1px;overflow:hidden;font-size:var(--year-font);line-height:1.05}.dutyAnnualTag{display:block;white-space:nowrap;text-overflow:clip;overflow:hidden;border-radius:2px;padding:1px 0}.dutyAnnualMore{font-size:var(--year-font);line-height:1}#dutyAnnualDetail{z-index:85}#dutyAnnualDetail .sheet{background:#202a35;color:#eff5ff}#dutyAnnualDetailBody{display:grid;gap:5px;padding:7px}#dutyAnnualDetailBody div{padding:7px;background:#2c3b4b;border-radius:5px}
+
+/* Full background: current -> upcoming, or real time proportions on a timeline.
+   A thin bottom strip indicates a simultaneous secondary state. */
+.rollPerson,.timelineCell,.availabilityName{position:relative;isolation:isolate}
+.dutyOverlapStrip{position:absolute;left:0;right:0;bottom:0;height:4px;pointer-events:none;z-index:2}
+.rollPerson .statusline{white-space:normal;overflow-wrap:anywhere;line-height:1.35;max-width:72%;font-size:11px}
+.rollPerson>span:not(.dutyOverlapStrip){position:relative;z-index:1}
+
+.rollManualTools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0 8px;padding:6px;border:1px solid #46515d;border-radius:6px;background:#20262d}
+.rollManualTools button{padding:5px 7px;font-size:12px}.rollManualTools button.active{outline:2px solid #83c8ff;outline-offset:-2px;background:#30536c}
+.rollManualTools[data-mode="incident"]{border-color:#e1a15b}.rollManualTools[data-mode="incident"] #rollIncidentMode{background:#74481f;outline-color:#ffd29b}
+#rollManualCount{font-size:12px;color:#ffd29b}#rollManualHint{flex-basis:100%;color:#b8c5d0}
 </style>
 
 <div id="helpModal" class="modal">
@@ -275,9 +287,9 @@ body button:active{filter:brightness(1.16)}
 .time.field-alert-red,.time.field-alert-pink,.time.field-alert-yellow{display:block;padding:4px 2px;border-radius:3px;text-align:center}
 .textExportList{display:grid;gap:4px;padding:7px 0}.textExportLine{display:flex;align-items:flex-start;gap:7px;padding:7px;border:1px solid #46515d;border-radius:5px;background:#252c33}.textExportLine input{flex:0 0 auto;width:18px;height:18px;margin:0}.textExportLine span{white-space:pre-wrap;overflow-wrap:anywhere}.textExportGroupStart{margin-top:7px;border-top-color:#758493}.textExportActions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.textExportActions button{min-height:38px;padding:5px 12px}.textExportEditor{min-height:52vh;margin-top:8px;padding:9px;background:#171c22;color:#eef2f6;border:1px solid #55616e;border-radius:5px;font:14px/1.55 ui-monospace,"Noto Sans TC",sans-serif;resize:vertical}#openTextExport{flex:0 0 auto;margin-left:auto;white-space:nowrap;background:#3b4856;color:#fff0bd;border-color:#68798b}
 </style>
-<script src="./whitebird-users.js"></script><script src="./whitebird-core.js"></script><script>window.ShionLoadPlugin=WhiteBird.plugin;window.ShionPluginsReady=(async()=>{for(const p of [['jszip.min.js','JSZip'],['shion-users.js','ShionUsers'],['shion-schema.js','ShionSchema'],['shion-data.js','ShionData']])await WhiteBird.plugin(p);})();ShionPluginsReady.catch(e=>{const show=()=>{const p=document.createElement('p');p.textContent=e.message;document.body.prepend(p);};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show,{once:true}):show();});</script>
+<script src="./whitebird-users.js?v=20261207-17"></script><script src="./whitebird-core.js?v=20261207-15"></script><script>window.ShionLoadPlugin=WhiteBird.plugin;window.ShionPluginsReady=(async()=>{for(const p of [['jszip.min.js','JSZip'],['shion-users.js','ShionUsers'],['shion-schema.js','ShionSchema'],['shion-data.js','ShionData']])await WhiteBird.plugin(p);})();ShionPluginsReady.catch(e=>{const show=()=>{const p=document.createElement('p');p.textContent=e.message;document.body.prepend(p);};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show,{once:true}):show();});</script>
 </head>
-<body><div id="flatDutyNotice" role="status" style="padding:10px 14px;background:#4a351d;color:#ffe0a2;border-bottom:1px solid #92764d;font:14px/1.6 system-ui">新版313休假連動暫停。休假人口、休收預報與相關人力判斷尚未同步；島休登記僅留在值星工具，請另外至假表登記。</div><div id="opsStatus" role="status" style="padding:6px 12px;color:#93c9ba;font:12px system-ui">正在載入共用資料…</div><div id="opsLock"><div><h2>🔒 工具暫停</h2><p>正在開啟共用資料…</p><button id="opsResume">重新載入最新資料並接手</button></div></div>
+<body><div id="flatDutyNotice" role="status" style="padding:10px 14px;background:#4a351d;color:#ffe0a2;border-bottom:1px solid #92764d;font:14px/1.6 system-ui">314 v4.07｜313新版資料來源｜休假及島休讀取新版假表；值星勤務保留原資料。<button type="button" id="reloadPlannerSource" style="margin-left:10px">重讀假表</button></div><div id="opsStatus" role="status" style="padding:6px 12px;color:#93c9ba;font:12px system-ui">正在載入共用資料…</div><div id="opsLock"><div><h2>🔒 工具暫停</h2><p>正在開啟共用資料…</p><button id="opsResume">重新載入最新資料並接手</button></div></div>
 
 <div class="topbar">
   <div class="dateNav">
@@ -336,7 +348,7 @@ body button:active{filter:brightness(1.16)}
           <button id="rollNow">現在</button><button id="refreshRoll">重算</button>
         </span>
       </div>
-      <div id="rollSummary" class="summary"></div>
+      <div id="rollManualTools" class="rollManualTools" data-mode="check"><span>操作</span><button id="rollCheckMode" type="button" class="active" aria-pressed="true">✅ 正常點名</button><button id="rollIncidentMode" type="button" aria-pressed="false">⚠️ 臨時事故</button><span id="rollManualCount">臨時事故 0 人</span><button id="rollManualClear" type="button" disabled>清除當日臨時事故</button><small id="rollManualHint">點人名：確認點到</small></div><div id="rollSummary" class="summary"></div>
       <div class="rollcallScroller" style="margin-top:5px"><div class="rollcallBoard">
         <div class="rollSection"><div id="rollStayHead" class="rollSectionHead">留守區</div><div id="rollStay"></div></div>
         <div class="rollSection"><div id="rollIncidentHead" class="rollSectionHead">事故區</div><div id="rollIncident"></div></div>
@@ -408,21 +420,206 @@ body button:active{filter:brightness(1.16)}
    This DB contains canonical leaveRecords, islandRecords and dutyDays, never bridge snapshots.
    All modifying transactions include meta and validate owner + epoch + revision before put/delete.
 */
+(function(g){'use strict';
+const DAY=86400000,clone=x=>structuredClone(x),iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+function day(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error('日期格式不正確');const n=Date.parse(s+'T00:00:00Z')/DAY;if(!Number.isInteger(n)||iso(n)!==s)throw Error('日期不存在');return n}
+const pools=['taiwan','comp','comfort','island','compIsland'],zero=()=>Object.fromEntries(pools.map(k=>[k,0]));
+function tokens(cells,rules){return Object.keys(cells).sort().map(date=>({date,n:day(date),c:cells[date],r:rules(cells[date])})).filter(x=>x.r)}
+function journeys(cells,traffic){
+ const records=[],membership=[];let current=null,waiting=false;
+ const finish=()=>{if(!current)return;const q=current;if(q.kind==='leave'){q.start=q.starts[0].n;q.end=q.exit?q.exit.n-1:q.ends.at(-1)?.n??Infinity;}records.push(q);current=null;};
+ for(const t of tokens(cells,c=>traffic(c.transportSlot))){
+  if(t.r.id==='sysNotArrived'){finish();waiting=true;membership.push({n:t.n,enrolled:0,label:'未到'});current={kind:'arrival',starts:[t],ends:[],start:t.n,end:Infinity};continue;}
+  if(t.r.id==='sysTransferOut'){if(current?.kind==='leave'&&!current.ends.length)current.exit=t;finish();waiting=false;membership.push({n:t.n,enrolled:0,label:'離籍'});if(!records.at(-1)?.exit||records.at(-1).exit!==t)records.push({kind:'exit',starts:[],ends:[t],start:t.n,end:t.n});continue;}
+  if(t.r.returnFlag&&waiting&&t.r.id!=='sysStayReturn'){waiting=false;membership.push({n:t.n,enrolled:1,label:''});if(current?.kind==='arrival'){current.ends.push(t);current.end=t.n;finish();continue;}}
+  for(const flag of ['leaveFlag','returnFlag'])if(t.r[flag]){
+   if(flag==='leaveFlag'){if(current?.kind!=='leave'||current.ends.length){finish();current={kind:'leave',starts:[],ends:[]};}current.starts.push(t);}
+   else{if(!current){current={kind:'orphan',starts:[],ends:[],start:t.n,end:t.n};}if(current.kind==='arrival'){continue;}current.ends.push(t);if(current.kind==='orphan')current.end=t.n;}
+  }
+ }
+ finish();return{records,leaves:records.filter(r=>r.kind==='leave'),arrivals:records.filter(r=>r.kind==='arrival'),membership};
+}
+function leaves(cells,traffic){return journeys(cells,traffic).leaves;}
+function periods(cells,rule){const open=new Map(),out=[];for(const t of tokens(cells,c=>rule(c.trainingSlot))){const kind=t.r.kind;if(t.r.startFlag){if(open.has(kind)){const old=open.get(kind);out.push({a:old,b:null,start:old.n,end:t.n-1,warning:'前段期程缺尾'})}open.set(kind,t)}if(t.r.endFlag||t.c.trainingSingle){const a=open.get(kind);if(a){out.push({a,b:t,start:a.n,end:t.n});open.delete(kind)}}}for(const a of open.values())out.push({a,b:null,start:a.n,end:Infinity,warning:'期程缺尾'});return out.sort((a,b)=>a.start-b.start)}
+function build({cells,year,traffic,period,status,holiday,settings}){
+const journey=journeys(cells,traffic),ls=journey.leaves,ps=periods(cells,period),days={},training={_kinds:{},_calendarMissing:false};let rawT=0,rawI=0,roundedT=0,roundedI=0;
+const apply=(s,r)=>{if(!r)return;for(const [a,b]of [['stay','stayCount'],['vacation','vacationCount'],['deduct','deductLeave']])if(r[b]!=null)s[a]=r[b]?1:0;if(r.deductionMode)s.mode=r.deductionMode;if(r.location==='taiwan'||r.location==='matsu')s.taiwan=r.location==='taiwan'?1:0};
+for(let n=day(year+'-01-01'),end=day(year+'-12-31');n<=end;n++){
+ const membership=journey.membership.filter(x=>x.n<=n).at(-1)||{enrolled:1,label:''},enrolled=membership.enrolled;const date=iso(n),c=clone(cells[date]||{}),s={stay:1,vacation:0,deduct:0,taiwan:0,mode:'standard',pool:'none'},l=ls.find(x=>x.start<=n&&x.end>=n),p=ps.filter(x=>x.start<=n&&x.end>=n).at(-1),tr=traffic(c.transportSlot),st=status(c.statusSlot);let active=null;
+ const pr=p?.a.r,operations=[];let primaryLayer='none';
+ if(l){active=l.starts.filter(x=>x.n<=n).at(-1)||l.starts[0];let effectiveStart=active.n;
+   if(l.ends.length>1){for(let i=1;i<l.ends.length;i++)if(n>l.ends[i-1].n&&n<=l.ends[i].n){active=l.ends[i];effectiveStart=l.ends[i-1].n+1;break}}
+   operations.push({start:effectiveStart,tie:0,layer:'transport',run:()=>{apply(s,active.r);s.taiwan=active.r.id==='sysStayLeave'||active.r.id==='sysStayReturn'?0:1;s.pool='taiwan'}});
+ }
+ if(pr)operations.push({start:p.start,tie:1,layer:'period',run:()=>{apply(s,pr);if(s.mode==='standard')s.pool='none'}});
+ // Different days: later start wins. Same-day starts: transport, then period.
+ operations.sort((a,b)=>a.start-b.start||a.tie-b.tie).forEach(op=>{op.run();primaryLayer=op.layer});
+ // Keep the interval owner before a same-day return marker takes display/calculation priority.
+ const periodEffective=primaryLayer==='period';
+ // Same-day return endpoints remain period -> transport.
+ if(tr?.returnFlag&&!['sysNotArrived','sysTransferOut'].includes(tr.id)){apply(s,tr);s.taiwan=0;s.pool='taiwan';primaryLayer='transport'}
+ if(st){apply(s,st);s.pool=st.deductionBucket||'none';s.mode=st.deductionMode||'standard'}
+ if(c.headcountOverride!=null)s.stay=c.headcountOverride?1:0;if(c.vacationOverride!=null)s.vacation=c.vacationOverride?1:0;if(c.leaveDeductionOverride!=null)s.deduct=c.leaveDeductionOverride?1:0;if(c.taiwanOverride!=null)s.taiwan=c.taiwanOverride?1:0;if(c.deductionModeOverride)s.mode=c.deductionModeOverride;
+ if(!enrolled){s.stay=0;s.vacation=0;s.deduct=0;}
+ const u=zero(),tu=zero(),eligible=!!enrolled&&(s.mode==='training'||s.mode==='forced'),hd=holiday(date),isHoliday=!!hd?.holiday;let at=0,ai=0;
+ if(eligible){training._kinds[date]=pr?.kind||'manual';if(!hd&&s.mode==='training')training._calendarMissing=true;if(s.deduct&&(s.mode==='forced'||isHoliday)){rawT=+(rawT+settings.taiwanRate).toFixed(8);rawI=+(rawI+settings.islandRate).toFixed(8);const nt=Math.round(rawT),ni=Math.round(rawI);at=nt-roundedT;ai=ni-roundedI;roundedT=nt;roundedI=ni}u.taiwan=tu.taiwan=at;u.island=tu.island=ai;training[date]={kind:pr?.kind||'',special:false,holiday:isHoliday,autoTaiwan:at,autoIsland:ai,rawTaiwan:rawT,rawIsland:rawI,roundedTaiwan:roundedT,roundedIsland:roundedI};}
+ else if(s.deduct&&s.pool!=='none'&&pools.includes(s.pool))u[s.pool]=1;
+ if(c.trainingReturnOverride!=null){u.taiwan=tu.taiwan=0;u.comp=tu.comp=0;u.comfort=tu.comfort=0;if(c.trainingReturnOverride!=='none'){u[c.trainingReturnOverride]=1;if(eligible)tu[c.trainingReturnOverride]=1}}
+ if(c.islandLeave!=null&&c.islandPool!=='honor'){u.island=tu.island=0;u.compIsland=tu.compIsland=0;const pool=c.islandPool==='compIsland'?'compIsland':'island';u[pool]=Number(c.islandLeave)||0;if(c.islandPurpose==='training')tu[pool]=u[pool];}
+ if(!enrolled||c.leaveDeductionOverride===0)for(const k of pools)u[k]=tu[k]=0;
+ const visiblePeriod=pr?{...pr,phase:c.trainingSlot?period(c.trainingSlot)?.phase:'middle',label:p.a.c.periodAbbr||pr.groupName}:null;
+ if(visiblePeriod){visiblePeriod.label=(visiblePeriod.phase==='start'?'<':'')+visiblePeriod.label+(visiblePeriod.phase==='end'?'>':'');}
+ const semantic={present:!!(l||p||tr||st||c.textOverride||c.islandLeave),stay:s.stay,vacation:s.vacation,deduct:s.deduct,taiwan:s.taiwan,traffic:tr||null,status:st||null,training:visiblePeriod,island:c.islandPurpose==='training'?0:Number(c.islandLeave)||0,numeric:!!l,enrolled,membership:membership.label};
+ const computed={...c,leaveKind:l?(s.taiwan?'taiwan':'local'):null,leaveSequence:l?n-l.start+1:null};
+ const daily={cell:computed,enrolled,membership:membership.label,trainingActive:eligible&&!!s.deduct&&(s.mode==='forced'||isHoliday),semantic,resolved:{stay:s.stay,vacation:s.vacation,deduct:s.deduct,inTaiwan:s.taiwan},trainingKind:pr?.kind||'',trainingEligible:eligible,trainingBaseline:training[date]||null,usage:u,trainingUsage:tu,stay:s.stay,vacation:s.vacation,deduct:pools.some(k=>u[k])?1:0,inTaiwan:s.taiwan,mode:s.mode,primaryLayer,periodEffective,period:p||null};
+ Object.defineProperty(computed,'_p7',{value:daily,enumerable:false});days[date]=daily;
+}
+return {days,training,leaves:ls,periods:ps,journeys:journey};}
+g.Planner7Engine={day,iso,build,leaves,periods,journeys};
+})(window);
+/* 314 reads the same v7 journey/period engine and partition 8 as 313.
+   Computed leave classifications stay in memory, not duty backups. */
+(function(g){'use strict';
+const C=x=>structuredClone(x),E=g.Planner7Engine,W=g.WBPartitions;
+const local=r=>['sysStayLeave','sysStayReturn'].includes(r?.id);
+const tool=r=>!r?'':local(r)?'在馬':r.applicationType==='c130'||r.planeType==='c130'?'C130':r.shipType||r.applicationType==='ship'?(r.publicExpense?'公船':'自船'):r.planeType||r.applicationType==='civil'?(r.publicExpense?'公機':'自機'):r.name||r.label||'';
+const kind=r=>r?.shipType||r?.applicationType==='ship'?'ship':r?.planeType||['civil','c130'].includes(r?.applicationType)?'flight':null;
+const plus=(date,n)=>E.iso(E.day(date)+n);
+const managedKeys=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday','not_arrived','transfer_out'];
+function read(stores){
+ const rows=stores.leaveConfig||[],partitioned=rows.some(r=>r.key==='whitebird8');
+ const planner=partitioned||rows.some(r=>r.key==='planner7')?W.readStores(stores):g.ShionSchema.projectPlanner(stores);
+ const cellsById=new Map(),models=new Map(),maps=new Map();
+ for(const [key,c]of Object.entries(planner.cells||{})){const at=key.lastIndexOf('|'),id=key.slice(0,at),date=key.slice(at+1);if(!cellsById.has(id))cellsById.set(id,{});cellsById.get(id)[date]=c;}
+ const traffic=[...(planner.trafficRules?.system||[]),...(planner.trafficRules?.custom||[])],periods=planner.trainingRules||[],statuses=[...(planner.statusRules?.system||[]),...(planner.statusRules?.custom||[])];
+ const lookup=(rows,value)=>value==null?null:rows.find(r=>String(r.slot??r.id)===String(value)||String(r.id)===String(value));
+ const tr=v=>lookup(traffic,v),pr=v=>lookup(periods,v),st=v=>lookup(statuses,v);
+ function model(id,year){const key=id+'|'+year;if(!models.has(key))models.set(key,E.build({cells:cellsById.get(id)||{},year,traffic:tr,period:pr,status:st,holiday:()=>null,settings:{taiwanRate:0,islandRate:0}}));return models.get(key);}
+ function category(id,date){
+  const c=cellsById.get(id)||{},d=model(id,+date.slice(0,4)).days[date],r=tr(c[date]?.transportSlot),n=tr(c[plus(date,1)]?.transportSlot),prev=tr(c[plus(date,-1)]?.transportSlot);
+  if(!d.enrolled)return d.membership==='未到'?'not_arrived':'transfer_out';
+  const todayKind=kind(r);
+  if(r?.returnFlag&&!local(r)&&todayKind)return todayKind+'_today';
+  if(r?.leaveFlag&&!local(r)&&todayKind)return r.route==='nangan_night'?'leave_home':todayKind+'_leave_today';
+  if(n?.leaveFlag&&n.route==='nangan_night')return'night_leave_today';
+  if(d.periodEffective&&(!d.stay||d.inTaiwan))return'training';
+  const status=d.semantic.status;
+  if(status&&/招募/.test(String(status.name||status.label||''))&&(!d.stay||d.inTaiwan))return'recruitment';
+  if(d.inTaiwan)return'leave_home';
+  if(d.vacation&&!d.stay)return'leave_local';
+  if(prev?.returnFlag&&!local(prev)&&kind(prev))return kind(prev)+'_yesterday';
+  return null;
+ }
+ function stateFor(date){E.day(date);if(!maps.has(date)){const map=new Map();for(const p of stores.people||[]){const value=category(p.id,date);if(value)map.set(p.id,value);}maps.set(date,map);}return maps.get(date);}
+ const records=[],markers=[];
+ for(const [id,cells]of cellsById){
+  const journeys=E.journeys(cells,tr);
+  for(const r of journeys.records)if(r.kind==='leave')records.push({personId:id,startDate:E.iso(r.start),endDate:Number.isFinite(r.end)?E.iso(r.end):null,startTool:tool(r.starts[0]?.r),endTool:tool(r.ends.at(-1)?.r),kind:r.kind});
+  for(const [date,c]of Object.entries(cells)){const r=tr(c.transportSlot);if(r)markers.push({id,date,r});}
+ }
+ function eventsFor(date){E.day(date);const out=[];
+  for(const {id,date:when,r}of markers){
+   const name=(stores.people||[]).find(p=>p.id===id)?.name||'',transport=kind(r),common={personId:id,name};
+   if(r.id==='sysTransferOut'){if(when===date)out.push({...common,type:'調離',detail:''});continue;}
+   if(r.id==='sysNotArrived')continue;
+   if(r.leaveFlag){const night=r.route==='nangan_night',shown=night?plus(when,-1):when;if(shown===date)out.push({...common,type:local(r)?'在馬休':transport==='flight'?'機休':transport==='ship'?'船休':'特殊休',detail:night?'夜航':transport?'':tool(r)});}
+   if(r.returnFlag&&when===date)out.push({...common,type:local(r)?'在馬收':transport==='flight'?'機收':transport==='ship'?'船收':'特殊收',detail:transport||local(r)?'':tool(r)});
+  }return out;
+ }
+ const islands=(stores.islandRecords||[]).filter(r=>!partitioned||r.type==='overnight').map(C);
+ if(partitioned)for(const [key,c]of Object.entries(planner.cells||{}))if(W.actualIsland(c)){
+  const at=key.lastIndexOf('|'),personId=key.slice(0,at),date=key.slice(at+1),type=c.islandLeave===1?'island_full':c.islandHalf==='pm'?'island_pm':c.islandLeave===.5?'island_am':'island_none';
+  islands.push({id:g.ShionSchema.recordId(personId,date,type),personId,date,type,days:Number(c.islandLeave)||0,pool:c.islandPool||'island',purpose:'leave',status:'active',source:'313',updatedBy:c.author,updatedAt:c.authoredAt});
+ }
+ return{format:'WhiteBird.DutyPlannerView',version:1,updatedAt:new Date().toISOString(),records,planner,islands,stateFor,eventsFor,category};
+}
+function islandChanges(stores,records,config){
+ const rows=stores.leaveConfig||[];
+ if(!rows.some(r=>r.key==='whitebird8'))return{islandRecords:C(records)};
+ const previous=W.split(W.readStores(stores))[8],cells={};
+ for(const r of records){
+  if(r.status==='cancelled'||r.type==='overnight'||r.purpose==='training')continue;
+  const days={island_full:1,island_am:.5,island_pm:.5,island_none:0}[r.type];
+  if(days===undefined)throw Error('未知島休種類：'+r.type);
+  const key=r.personId+'|'+r.date;
+  Object.defineProperty(cells,key,{value:{islandLeave:days,islandHalf:r.type==='island_pm'?'pm':r.type==='island_am'?'am':null,islandPool:r.pool||'island',islandPurpose:'leave',...(r.updatedBy?{author:r.updatedBy}:{}),...(r.updatedAt?{authoredAt:r.updatedAt}:{})},enumerable:true,configurable:true,writable:true});
+ }
+ const next=W.split({cells})[8],rawSummaries={};
+ if(config)for(const row of config)Object.assign(rawSummaries,row.value?.summaries||{});
+ const summaries=config?W.split({summaries:rawSummaries})[8]:previous;
+ for(const [id,ys]of Object.entries(summaries.years||{}))for(const [year,yr]of Object.entries(ys))if(yr.summary){
+  if(!Object.hasOwn(next.years,id))Object.defineProperty(next.years,id,{value:{},writable:true,enumerable:true,configurable:true});
+  next.years[id][year]??={months:{}};next.years[id][year].summary=C(yr.summary);
+ }
+ W.validate(W.make({8:next},[8]));
+ return{leaveConfig:rows.map(r=>r.key==='wb8:8'?{...r,value:next}:C(r)),islandRecords:records.filter(r=>r.type==='overnight').map(C)};
+}
+g.WhiteBirdDutyPlanner={read,islandChanges,managedKeys};
+})(window);
+
+/* Only the leave source uses Planner7:Operations. Duty records keep their DB. */
+(function(g){'use strict';
+const name='OracleShion:Planner7:Operations',owner='duty314:'+(g.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
+let pending;
+const stable=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
+function open(){if(!pending)pending=new Promise((resolve,reject)=>{
+ const r=indexedDB.open(name);
+ r.onupgradeneeded=()=>r.transaction.abort();
+ r.onerror=()=>reject(Error('找不到313新版資料庫，請先至313保存資料後重讀假表'));
+ r.onblocked=()=>reject(Error('313資料庫正在更新，請關閉舊視窗後重試'));
+ r.onsuccess=()=>{const db=r.result;if(!db.objectStoreNames.contains('leaveConfig')||!db.objectStoreNames.contains('meta')){db.close();reject(Error('313資料庫結構不符'));return;}db.onversionchange=()=>{db.close();pending=null;};resolve(db);};
+ }).catch(e=>{pending=null;throw e;});return pending;}
+async function read(){const db=await open();return new Promise((resolve,reject)=>{
+ const tx=db.transaction('leaveConfig','readonly'),r=tx.objectStore('leaveConfig').getAll();let rows;
+ r.onsuccess=()=>{rows=r.result;};
+ tx.oncomplete=()=>{try{if(!rows.some(r=>r.key==='whitebird8'))throw Error('313尚未保存新版分區資料，請先至313保存後重讀假表');g.WBPartitions.readStores({leaveConfig:rows});resolve({leaveConfig:rows});}catch(e){reject(e);}};
+ tx.onerror=tx.onabort=()=>reject(tx.error||Error('讀取313資料失敗'));
+ });}
+async function writeIsland(expected,next){
+ const db=await open(),prior=expected.leaveConfig.find(r=>r.key==='wb8:8');
+ if(!prior)throw Error('找不到新版島休分區');
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(['leaveConfig','meta'],'readwrite');let reason;
+  const fail=message=>{reason=Error(message);tx.abort();};
+  const rows=tx.objectStore('leaveConfig'),r=rows.get('wb8:8');
+  r.onsuccess=()=>{
+   if(stable(r.result?.value)!==stable(prior.value)){fail('313島休資料已更新，請先重讀假表後再操作');return;}
+   rows.put({...r.result,value:structuredClone(next)});
+   const meta=tx.objectStore('meta'),m=meta.get('writer');m.onsuccess=()=>{const old=m.result||{};meta.put({...old,key:'writer',owner,epoch:(old.epoch||0)+1,revision:(old.revision||0)+1,heartbeatAt:Date.now()});};
+  };
+  tx.oncomplete=()=>resolve(true);tx.onerror=tx.onabort=()=>reject(reason||tx.error||Error('寫入313島休失敗'));
+ });
+}
+async function commit(oldStores,source,changes){
+ if(!Object.hasOwn(changes,'islandRecords')){await g.ShionData.commit(changes);return;}
+ const mapped=g.WhiteBirdDutyPlanner.islandChanges(source,changes.islandRecords,changes.islandConfig),next8=mapped.leaveConfig.find(r=>r.key==='wb8:8').value;
+ const oldChanges={...changes,islandRecords:[...(oldStores.islandRecords||[]).filter(r=>r.type!=='overnight'),...changes.islandRecords.filter(r=>r.type==='overnight')]};delete oldChanges.islandConfig;
+ // Fail before any writes if the cached source is stale. Recheck atomically on write.
+ const fresh=await read();if(stable(fresh.leaveConfig.find(r=>r.key==='wb8:8')?.value)!==stable(source.leaveConfig.find(r=>r.key==='wb8:8')?.value))throw Error('313島休資料已更新，請先重讀假表後再操作');
+ if(stable(next8)===stable(source.leaveConfig.find(r=>r.key==='wb8:8').value)){await g.ShionData.commit(oldChanges);return;}
+ const rollback=Object.fromEntries(Object.keys(oldChanges).map(key=>[key,structuredClone(oldStores[key]||[])]));
+ await g.ShionData.commit(oldChanges);
+ try{await writeIsland(source,next8);}catch(e){try{await g.ShionData.commit(rollback);}catch{throw Error('島休同步失敗，值星資料回復也失敗；請保留備份後重新載入');}throw e;}
+}
+g.WhiteBirdDutySource={name,read,writeIsland,commit};
+})(window);
+
 window.ShionOps=(()=>{
  const clone=x=>structuredClone(x);let frozen=true;
  const data={roster:null,actor:'👤',leaves:[],leaveConfig:null,islands:[],days:{},dutySettings:null};
  function freeze(reason){frozen=true;const box=document.getElementById('opsLock');box.hidden=false;box.querySelector('p').textContent=reason;document.getElementById('opsStatus').textContent='🔒 已暫停寫入'}
- function refresh(){const s=ShionData.snapshot(),cfg=ShionData.config(),settings=cfg.settings||{},builds=settings.builds||[],businesses=settings.businesses||[],order=s.personnelOrders.find(r=>r.key==='main')?.value||{};const orderValue=p=>Number.isFinite(order.build?.[p.id])?order.build[p.id]:Infinity;const ps=s.people.slice().sort((a,b)=>a.departmentId.localeCompare(b.departmentId)||(builds.findIndex(x=>x.id===a.buildId)<0?999:builds.findIndex(x=>x.id===a.buildId))-(builds.findIndex(x=>x.id===b.buildId)<0?999:builds.findIndex(x=>x.id===b.buildId))||Number(!!b.pinned)-Number(!!a.pinned)||orderValue(a)-orderValue(b)||(a.name||'').localeCompare(b.name||'','zh-Hant'));
+ async function refresh(){await reloadPlanner();const s=ShionData.snapshot(),cfg=ShionData.config(),settings=cfg.settings||{},builds=settings.builds||[],businesses=settings.businesses||[],order=s.personnelOrders.find(r=>r.key==='main')?.value||{};const orderValue=p=>Number.isFinite(order.build?.[p.id])?order.build[p.id]:Infinity;const ps=s.people.slice().sort((a,b)=>a.departmentId.localeCompare(b.departmentId)||(builds.findIndex(x=>x.id===a.buildId)<0?999:builds.findIndex(x=>x.id===a.buildId))-(builds.findIndex(x=>x.id===b.buildId)<0?999:builds.findIndex(x=>x.id===b.buildId))||Number(!!b.pinned)-Number(!!a.pinned)||orderValue(a)-orderValue(b)||(a.name||'').localeCompare(b.name||'','zh-Hant'));
  data.actor=ShionData.actor;data.roster={format:'OracleShion.DutyPersonnelBridge',version:2,updatedAt:new Date().toISOString(),actor:data.actor,pages:(settings.pageNames||['主建制區','第二區隊','離退調職','第四頁','第五頁']).map((name,i)=>({id:'d'+(i+1),name})),builds,people:ps.map((p,i)=>({...p,rosterOrder:i,buildName:builds.find(b=>b.id===p.buildId)?.name||'未設定',businessNames:(p.businessIds||[]).map(k=>businesses.find(b=>b.id===k)?.name).filter(Boolean)}))};
- data.leaves=[];data.leaveConfig=null;data.islands=s.islandRecords;data.days=Object.fromEntries(s.dutyDays.map(r=>[r.id,r.value]));data.dutySettings=s.dutySettings.find(r=>r.key==='main')?.value||null;}
- async function start(){try{await ShionData.start('duty');refresh();frozen=false;document.getElementById('opsLock').hidden=true;document.getElementById('opsResume').onclick=()=>location.reload();document.getElementById('opsStatus').textContent='✓ 值星資料已載入；新版313連動暫停';return data;}catch(e){freeze(e.message);throw e}}
- async function write(changes){if(frozen)return false;try{const s=ShionData.snapshot(),next={};for(const c of changes){const rows=next[c.store]||(next[c.store]=clone(s[c.store]));const key=ShionData.PK[c.store],id=c.remove===undefined?c.value[key]:c.remove,index=rows.findIndex(r=>r[key]===id);if(c.remove!==undefined){if(index>=0)rows.splice(index,1)}else if(index>=0)rows[index]=clone(c.value);else rows.push(clone(c.value));}await ShionData.commit(next);document.getElementById('opsStatus').textContent='✓ 已儲存';return true;}catch(e){freeze(e.message);return false}}
+ data.days=Object.fromEntries(s.dutyDays.map(r=>[r.id,r.value]));data.dutySettings=s.dutySettings.find(r=>r.key==='main')?.value||null;}
+ async function start(){try{await ShionData.start('duty');await refresh();frozen=false;document.getElementById('opsLock').hidden=true;document.getElementById('opsResume').onclick=()=>location.reload();document.getElementById('opsStatus').textContent='✓ 值星資料已載入；已連接313預排表';return data;}catch(e){freeze(e.message);throw e}}
+ async function reloadPlanner(){const source=await WhiteBirdDutySource.read(),s=ShionData.snapshot(),view=WhiteBirdDutyPlanner.read({...s,...source,islandRecords:s.islandRecords.filter(r=>r.type==='overnight')});data.leaveSource=source;data.leaveView=view;data.leaves=view.records;data.leaveConfig={};data.islands=view.islands;return view;}
+ async function write(changes){if(frozen)return false;try{const s=ShionData.snapshot(),next={};for(const c of changes){const rows=next[c.store]||(next[c.store]=clone(c.store==='islandRecords'?data.islands:s[c.store]));const key=ShionData.PK[c.store],id=c.remove===undefined?c.value[key]:c.remove,index=rows.findIndex(r=>r[key]===id);if(c.remove!==undefined){if(index>=0)rows.splice(index,1)}else if(index>=0)rows[index]=clone(c.value);else rows.push(clone(c.value));}await WhiteBirdDutySource.commit(s,data.leaveSource,next);if(next.islandRecords)await reloadPlanner();document.getElementById('opsStatus').textContent='✓ 已儲存';return true;}catch(e){freeze(e.message);return false}}
  function saveDutySettings(settings){data.dutySettings=clone(settings);return write([{store:'dutySettings',value:{key:'main',value:clone(settings)}}])}
  function saveDays(days){const rows=Object.entries(days).map(([id,value])=>({id,value:clone(value)}));return ShionData.commit({dutyDays:rows}).then(()=>{data.days=clone(days);return true}).catch(e=>{freeze(e.message);return false})}
- async function setIsland(date,type,personIds,source='duty314'){if(frozen)return false;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['island_am','island_pm','island_full','overnight'].includes(type))throw Error('島休登記格式不正確');const selected=new Set(personIds),family=ShionSchema.family({type}),prior=clone(data.islands),byId=new Map(prior.filter(r=>r.date===date&&ShionSchema.family(r)===family).map(r=>[r.personId,r]));let next=prior.filter(r=>!(r.date===date&&ShionSchema.family(r)===family&&((r.type===type&&!selected.has(r.personId))||selected.has(r.personId))));const now=new Date().toISOString();for(const personId of selected){if(!data.roster.people.some(p=>p.id===personId))continue;const old=byId.get(personId);next.push({...old,id:ShionSchema.recordId(personId,date,type),personId,date,type,days:type==='island_full'?1:type==='overnight'?0:0.5,pool:old?.pool||'island',purpose:'leave',status:'active',source:old?.source||'duty314',createdAt:old?.createdAt||now,createdBy:old?.createdBy||ShionUsers.current(),updatedAt:now,updatedBy:ShionUsers.current()});}try{await ShionData.commit({islandRecords:next});data.islands=next;return true}catch(e){freeze(e.message);return false}}
+ async function setIsland(date,type,personIds,source='duty314'){if(frozen)return false;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['island_am','island_pm','island_full','overnight'].includes(type))throw Error('島休登記格式不正確');const selected=new Set(personIds),family=ShionSchema.family({type}),prior=clone(data.islands),byId=new Map(prior.filter(r=>r.date===date&&ShionSchema.family(r)===family).map(r=>[r.personId,r]));let next=prior.filter(r=>!(r.date===date&&ShionSchema.family(r)===family&&((r.type===type&&!selected.has(r.personId))||selected.has(r.personId))));const now=new Date().toISOString();for(const personId of selected){if(!data.roster.people.some(p=>p.id===personId))continue;const old=byId.get(personId);next.push({...old,id:ShionSchema.recordId(personId,date,type),personId,date,type,days:type==='island_full'?1:type==='overnight'?0:0.5,pool:old?.pool||'island',purpose:'leave',status:'active',source:old?.source||'duty314',createdAt:old?.createdAt||now,createdBy:old?.createdBy||ShionUsers.current(),updatedAt:now,updatedBy:ShionUsers.current()});}try{await WhiteBirdDutySource.commit(ShionData.snapshot(),data.leaveSource,{islandRecords:next});await reloadPlanner();return true}catch(e){freeze(e.message);return false}}
  function islandIds(date,type){return data.islands.filter(r=>r.date===date&&r.type===type&&r.status!=='cancelled').map(r=>r.personId)}
  window.addEventListener('shion-conflict',e=>freeze(e.detail));window.addEventListener('shion-user-changed',e=>{data.actor=e.detail?.emoji||'👤';if(!e.detail)ShionUsers.show();});
- return{start,data,write,saveDutySettings,saveDays,setIsland,islandIds,freeze,actor:()=>ShionUsers.current()?.emoji||'👤',canWrite:()=>!frozen&&!!ShionUsers.current()};
+ return{start,data,write,reloadPlanner,saveDutySettings,saveDays,setIsland,islandIds,freeze,actor:()=>ShionUsers.current()?.emoji||'👤',canWrite:()=>!frozen&&!!ShionUsers.current()};
 })();
 
 
@@ -541,7 +738,7 @@ migrateNames();
 (function migrateGuardRestToGlobal(){let changed=false;Object.values(schedule.days||{}).forEach(dd=>(dd.guards||[]).forEach(rec=>{if(!rec.restPaint||!Object.keys(rec.restPaint).length)return;const sh=settings.guardPoints?.[rec.guardPoint]?.shifts?.[rec.slot];if(sh){if(!sh.restPaint||typeof sh.restPaint!=='object')sh.restPaint={};Object.assign(sh.restPaint,rec.restPaint);changed=true}delete rec.restPaint}));if(changed){saveSettings();saveSchedule()}})();
 
 function saveSettings(){const stamp=new Date().toISOString();settings.createdAt=settings.createdAt||stamp;settings.createdBy=settings.createdBy||ops.actor();settings.updatedAt=stamp;settings.updatedBy=ops.actor();return ops.saveDutySettings(settings)}
-function canonicalSchedule(){const days=structuredClone(schedule.days);for(const d of Object.values(days)){d.island=[];if(d.special)for(const k of ['island_am','island_pm','island_full','overnight','standby','duty_watch'])delete d.special[k]}return{version:2,days}}
+function canonicalSchedule(){const days=structuredClone(schedule.days);for(const d of Object.values(days)){d.island=[];if(d.special)for(const k of ['island_am','island_pm','island_full','overnight','standby','duty_watch',...WhiteBirdDutyPlanner.managedKeys])delete d.special[k]}return{version:2,days}}
 function touchDutyDay(ds=currentDate){const day=schedule.days[ds];if(!day)return;const stamp=new Date().toISOString();day.createdAt=day.createdAt||stamp;day.createdBy=day.createdBy||ops.actor();day.updatedAt=stamp;day.updatedBy=ops.actor()}
 function saveSchedule(ds=currentDate){touchDutyDay(ds);return ops.saveDays(canonicalSchedule().days)}
 function todayStr(){const d=new Date();return ymd(d)}
@@ -550,7 +747,7 @@ function addDays(ds,n){const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n)
 function dayData(ds){
   if(!schedule.days[ds]) schedule.days[ds]={guards:[],duties:[],island:[],dutyCount:4,checks:{}};
   const d=schedule.days[ds];if(!d.special||typeof d.special!=='object')d.special={};
-  ['standby','duty_watch','island_am','island_pm','island_full','overnight','leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday'].forEach(k=>{if(!Array.isArray(d.special[k]))d.special[k]=[]});
+  ['standby','duty_watch','island_am','island_pm','island_full','overnight','leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday','not_arrived','transfer_out'].forEach(k=>{if(!Array.isArray(d.special[k]))d.special[k]=[]});
   for(const k of ['island_am','island_pm','island_full','overnight'])d.special[k]=ops.islandIds(ds,k);
   d.special.standby=[...new Set(systemAssignments(ds,'standby').map(x=>x.personId))];d.special.duty_watch=[...new Set(systemAssignments(ds,'duty_watch').map(x=>x.personId))];
   if(typeof LEAVE_MANAGED_KEYS!=='undefined'){for(const k of LEAVE_MANAGED_KEYS)d.special[k]=[];const source=leaveBridgeStateFor(ds);source.byId.forEach((k,id)=>d.special[k].push(id))}
@@ -567,17 +764,17 @@ function activePeople(){return settings.people.map((p,i)=>({...p,index:i})).filt
 function allNamedPeople(){return settings.people.map((p,i)=>({...p,index:i})).filter(p=>p.name.trim())}
 function getPersonName(idx){return settings.people[idx]?.name||''}
 function readPersonnelBridge(){return ops.data.roster}
-function readLeaveBridge(){return null;}
+function readLeaveBridge(){return ops.data.leaveView;}
 const LEAVE_STANDARD_TOOLS=['公機','自機','公船','自船','C130'];
-const LEAVE_MANAGED_KEYS=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday'];
+const LEAVE_MANAGED_KEYS=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday','not_arrived','transfer_out'];
 function leaveToolKind(tool){return tool==='C130'||String(tool||'').includes('機')?'plane':String(tool||'').includes('船')?'boat':'special'}
-function leaveBridgeStateFor(ds){const bridge=readLeaveBridge(),byId=new Map(),skipped=[];if(!bridge)return{bridge:null,byId,skipped};const known=new Set(settings.people.filter(p=>p.source==='312'&&p.personId).map(p=>p.personId)),put=(id,key)=>{const old=byId.get(id),priority={recruitment:110,training:100,leave_local:95,leave_home:90,flight_today:80,ship_today:80,flight_leave_today:70,ship_leave_today:70,night_leave_today:70,flight_yesterday:60,ship_yesterday:60};if(!old||(priority[key]||0)>(priority[old]||0))byId.set(id,key)};(bridge.records||[]).forEach(r=>{if(!known.has(r.personId)){skipped.push(r);return}(r.trainings||[]).forEach(t=>{if(t.start<=ds&&ds<=t.end)put(r.personId,'training')});(r.recruitments||[]).forEach(t=>{if(t.start<=ds&&ds<=t.end)put(r.personId,'recruitment')});if(!r.startDate||!r.endDate)return;const startKind=leaveToolKind(r.startTool),endKind=leaveToolKind(r.endTool),night=r.startRoute==='夜航';if(night&&ds===addDays(r.startDate,-1))put(r.personId,'night_leave_today');if(ds<r.startDate||ds>addDays(r.endDate,1))return;if(ds===r.startDate){if(night||!LEAVE_STANDARD_TOOLS.includes(r.startTool))put(r.personId,'leave_home');else put(r.personId,startKind==='plane'?'flight_leave_today':'ship_leave_today');return}if(ds<r.endDate){put(r.personId,'leave_home');return}if(ds===r.endDate){if(r.actualReturnDate===ds)return;if(!LEAVE_STANDARD_TOOLS.includes(r.endTool))put(r.personId,'leave_home');else put(r.personId,endKind==='plane'?'flight_today':'ship_today');return}if(ds===addDays(r.endDate,1)&&LEAVE_STANDARD_TOOLS.includes(r.endTool))put(r.personId,endKind==='plane'?'flight_yesterday':'ship_yesterday')});for(const [stampKey,value] of Object.entries(ops.data.leaveConfig?.annualStamps||{}))if(value==='local'&&stampKey.endsWith('|'+ds)){const id=stampKey.slice(0,-ds.length-1);if(known.has(id))put(id,'leave_local')}return{bridge,byId,skipped}}
+function leaveBridgeStateFor(ds){const bridge=readLeaveBridge(),byId=new Map(),skipped=[],known=new Set(settings.people.filter(p=>p.source==='312'&&p.personId).map(p=>p.personId));if(bridge)for(const [id,key]of bridge.stateFor(ds)){if(known.has(id))byId.set(id,key);else skipped.push({personId:id});}return{bridge,byId,skipped};}
 function currentManagedLeaveMap(){const d=dayData(currentDate).special,m=new Map();LEAVE_MANAGED_KEYS.forEach(k=>(d[k]||[]).forEach(id=>m.set(id,k)));return m}
 function leaveDiffLines(next){const old=currentManagedLeaveMap(),ids=new Set([...old.keys(),...next.keys()]),lines=[];ids.forEach(id=>{const a=old.get(id)||'無',b=next.get(id)||'無';if(a!==b){const p=personById(id);lines.push(`${p?.name||id}：${SPECIAL_ZONES[a]||a} → ${SPECIAL_ZONES[b]||b}`)}});return lines}
 function applyManagedLeave(next,label,extra=''){const diff=leaveDiffLines(next);if(diff.length&&!confirm(`${label}會異動 ${diff.length} 人：\n${diff.slice(0,12).join('\n')}${diff.length>12?'\n…其餘 '+(diff.length-12)+' 人':''}${extra}\n\n確定覆蓋目前可由假表管理的休假分類？`))return false;const d=dayData(currentDate).special;LEAVE_MANAGED_KEYS.forEach(k=>d[k]=[]);next.forEach((k,id)=>{if(d[k]&&!d[k].includes(id))d[k].push(id)});saveSchedule();renderManpowerControl();renderNewPages();showToast(diff.length?label+'已覆蓋・異動'+diff.length+'人':label+'與目前資料相同');return true}
-function importLeaveBridgeForCurrentDay(){showToast('新版313連動暫停；目前僅操作值星工具內的資料');}
-function futureLeaveEvents(ds){const bridge=readLeaveBridge();if(!bridge)return[];const known=new Map(settings.people.filter(p=>p.personId).map(p=>[p.personId,p])),out=[];(bridge.records||[]).forEach(r=>{const p=known.get(r.personId);if(!p)return;const name=p.name||r.nameSnapshot||'',startKind=leaveToolKind(r.startTool),endKind=leaveToolKind(r.endTool),night=r.startRoute==='夜航';if(night){if(addDays(r.startDate,-1)===ds)out.push({type:'船休',detail:'夜航',name})}else if(r.startDate===ds)out.push({type:startKind==='plane'?'機休':startKind==='boat'?'船休':'特殊休',detail:startKind==='special'?r.startTool:'',name});if(r.endDate===ds)out.push({type:endKind==='plane'?'機收':endKind==='boat'?'船收':'特殊收',detail:endKind==='special'?r.endTool:'',name})});for(const [key,value] of Object.entries(ops.data.leaveConfig?.annualStamps||{}))if(value==='local'&&key.endsWith('|'+ds)){const personId=key.slice(0,-ds.length-1),p=known.get(personId);if(p)out.push({type:'在馬休',detail:'',name:p.name||''})}return out}
-function renderFutureLeave(){const box=document.getElementById('futureLeaveList'),stamp=document.getElementById('futureLeaveStamp'),bridge=readLeaveBridge();if(!box)return;if(!bridge){stamp.textContent='新版313連動暫停';box.innerHTML='<div class="small">休收預報暫不讀取舊假表，請直接查看新版313。</div>';return}stamp.textContent='資料 '+(bridge.updatedAt?new Date(bridge.updatedAt).toLocaleString()+(bridge.updatedBy||'👤'):'時間未知');box.innerHTML=[0,1,2].map(n=>{const ds=addDays(currentDate,n),events=futureLeaveEvents(ds),groups=new Map();events.forEach(e=>{const k=e.type+'｜'+e.detail;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e.name)});return`<div class="controlZone"><div class="controlZoneHead"><span>${ds}${n===0?' 選定日':''}</span><small>${events.length}員次</small></div>${groups.size?[...groups].map(([k,names])=>{const [type,detail]=k.split('｜');return`<div>${escapeHtml(type)}${detail?'・'+escapeHtml(detail):''}：${escapeHtml(names.join('、'))}</div>`}).join(''):'<div class="small">無休收異動</div>'}</div>`}).join('')}
+async function importLeaveBridgeForCurrentDay(){const button=document.getElementById('reloadPlannerSource');button.disabled=true;try{await ops.reloadPlanner();refreshAll();document.getElementById('opsStatus').textContent='✓ 已重讀313新版假表';showToast('已重新讀取313已保存資料');}catch(e){showToast(e.message);}finally{button.disabled=false;}}
+function futureLeaveEvents(ds){const bridge=readLeaveBridge(),known=new Set(settings.people.filter(p=>p.personId).map(p=>p.personId));return bridge?bridge.eventsFor(ds).filter(e=>known.has(e.personId)):[];}
+function renderFutureLeave(){const box=document.getElementById('futureLeaveList'),stamp=document.getElementById('futureLeaveStamp'),bridge=readLeaveBridge();if(!box)return;if(!bridge){stamp.textContent='尚未載入313資料';box.innerHTML='<div class="small">請先至313保存預排表，再重新開啟值星工具。</div>';return}stamp.textContent='資料 '+(bridge.updatedAt?new Date(bridge.updatedAt).toLocaleString()+(bridge.updatedBy||'👤'):'時間未知');box.innerHTML=[0,1,2].map(n=>{const ds=addDays(currentDate,n),events=futureLeaveEvents(ds),groups=new Map();events.forEach(e=>{const k=e.type+'｜'+e.detail;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e.name)});return`<div class="controlZone"><div class="controlZoneHead"><span>${ds}${n===0?' 選定日':''}</span><small>${events.length}員次</small></div>${groups.size?[...groups].map(([k,names])=>{const [type,detail]=k.split('｜');return`<div>${escapeHtml(type)}${detail?'・'+escapeHtml(detail):''}：${escapeHtml(names.join('、'))}</div>`}).join(''):'<div class="small">無休收異動</div>'}</div>`}).join('')}
 function localStamp(){const d=new Date();return ymd(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function syncPersonnel(showMessage=true){const bridge=readPersonnelBridge();if(!bridge){if(showMessage)showToast('找不到312勤務人員資料');renderPersonnelSettings();return false;}const pages=Array.isArray(bridge.pages)?bridge.pages:[];if(!settings.sourcePages.length&&pages.length)settings.sourcePages=[pages[0].id];settings.people.filter(p=>p.source==='312').forEach((p,i)=>rememberPersonDutyState(i));const temporary=settings.people.filter(p=>p.source==='temporary');const official=(bridge.people||[]).filter(p=>settings.sourcePages.includes(p.departmentId)).map((p,i)=>{const keep=settings.personFlags[p.id]||{};return{source:'312',personId:p.id,departmentId:p.departmentId,name:p.name||'',rank:DUTY_RANK_ALIASES[p.rank]||p.rank||'',buildId:p.buildId||'',buildName:p.buildName||'未設定',rosterOrder:Number.isFinite(p.rosterOrder)?p.rosterOrder:i,businessNames:Array.isArray(p.businessNames)?p.businessNames:[],note:keep.note||'',noQuick:!!keep.noQuick,ignore:!!keep.ignore,earlyIslandLeave:!!keep.earlyIslandLeave,noOutside:!!keep.noOutside}}).sort((a,b)=>(a.rosterOrder??99999)-(b.rosterOrder??99999));settings.people=official.concat(temporary);settings.sourceMeta={updatedAt:bridge.updatedAt||'',syncedAt:new Date().toISOString(),pages,builds:bridge.builds||[]};saveSettings();renderPersonnelSettings();renderSchedule();renderManpowerControl();if(showMessage)showToast('已讀取312清冊・'+official.length+'人');return true}
 function rememberPersonDutyState(index){const p=settings.people[index];if(!p)return;const key=p.personId||p.name;settings.personFlags[key]={note:p.note||'',noQuick:!!p.noQuick,ignore:!!p.ignore,earlyIslandLeave:!!p.earlyIslandLeave,noOutside:!!p.noOutside}}
@@ -690,7 +887,7 @@ function personScheduleConflict(id,own,intervals){
 }
 function dutyPersonAlert(row,name){const rec=dayData(currentDate).duties[row],busy=dutyRecordIntervals(currentDate,rec);return personScheduleConflict(personId(personByName(name)),'d:'+row,busy)}
 function systemPersonAlert(key,period,id){const paint=sysPaint(currentDate,key,period),intervals=paintEvents(currentDate,paint,'').filter(e=>e.kind==='duty').map(e=>[e.s,e.e]);return personScheduleConflict(id,'s:'+key,intervals)}
-function islandPersonAlert(key,id){const events=[islandEvents(id,addDays(currentDate,-1)),islandEvents(id,currentDate)].flat().filter(e=>e.group===({island_full:'全島',island_am:'上半島',island_pm:'下半島',overnight:'外宿'}[key]));if(!events.length)return false;const p=personById(id),name=p?.name,dd=dayData(currentDate);return dd.guards.some(g=>(g.personId?g.personId===id:g.person===name)&&events.some(e=>e.s<g.end&&g.start<e.e))||dd.duties.some(d=>d.dutyIndex!==null&&dutyPeople(d).some(x=>x.id?x.id===id:x.name===name)&&dutyRecordIntervals(currentDate,d).some(([a,b])=>events.some(e=>e.s<b&&a<e.e)))}
+function islandPersonAlert(key,id){const events=[islandEvents(id,addDays(currentDate,-1)),islandEvents(id,currentDate)].flat().filter(e=>e.islandTypes?.includes(({island_full:'全島',island_am:'上半島',island_pm:'下半島'}[key]))||e.group===({island_full:'全島',island_am:'上半島',island_pm:'下半島',overnight:'外宿'}[key]));if(!events.length)return false;const p=personById(id),name=p?.name,dd=dayData(currentDate);return dd.guards.some(g=>(g.personId?g.personId===id:g.person===name)&&events.some(e=>e.s<g.end&&g.start<e.e))||dd.duties.some(d=>d.dutyIndex!==null&&dutyPeople(d).some(x=>x.id?x.id===id:x.name===name)&&dutyRecordIntervals(currentDate,d).some(([a,b])=>events.some(e=>e.s<b&&a<e.e)))}
 function renderSchedule(){
   ensureGuardRecords();
   for(const day of Object.values(schedule.days))for(const g of day.guards||[])if(g.personId){const p=personById(g.personId);if(p)g.person=p.name}
@@ -765,9 +962,9 @@ function shortRange(s,e){
   const f=d=>String(d.getHours()).padStart(2,'0')+(d.getMinutes()?String(d.getMinutes()).padStart(2,'0'):'');
   return f(a)+'-'+((b.getHours()===0&&b.getMinutes()===0&&b.getDate()!==a.getDate())?'24':f(b));
 }
-const SPECIAL_ZONES={standby:'待命班',duty_watch:'值星',island_am:'上半島',island_pm:'下半島',island_full:'全島',overnight:'外宿',leave_home:'返台休',leave_local:'在馬休',training:'受訓',recruitment:'招募',flight_leave_today:'今日機休',ship_leave_today:'今日船休',night_leave_today:'夜航',flight_today:'今日機收',flight_yesterday:'昨日機收',ship_today:'今日船收',ship_yesterday:'昨日船收'};
+const SPECIAL_ZONES={standby:'待命班',duty_watch:'值星',island_am:'上半島',island_pm:'下半島',island_full:'全島',overnight:'外宿',leave_home:'返台休',leave_local:'在馬休',training:'受訓',recruitment:'招募',flight_leave_today:'今日機休',ship_leave_today:'今日船休',night_leave_today:'夜航',flight_today:'今日機收',flight_yesterday:'昨日機收',ship_today:'今日船收',ship_yesterday:'昨日船收',not_arrived:'未到',transfer_out:'離籍'};
 const STATE_DEFS={overnight:{willAttend:false},green:{willAttend:true},yellow:{willAttend:true},standby:{willAttend:true},callable:{willAttend:false},blue:{willAttend:false},absent:{willAttend:false},guard:{willAttend:false},duty:{willAttend:false}};
-const SYSTEM_DUTY_KEYS=['standby','duty_watch'],ISLAND_KEYS=['island_am','island_pm','island_full','overnight'],LEAVE_KEYS=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday'];
+const SYSTEM_DUTY_KEYS=['standby','duty_watch'],ISLAND_KEYS=['island_am','island_pm','island_full','overnight'],LEAVE_KEYS=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','flight_yesterday','ship_today','ship_yesterday','not_arrived','transfer_out'];
 let zonePicker=null,zoneEditor=null;
 function personId(p){return p?(p.personId||('name:'+p.name)):''}
 function personById(id){return settings.people.find(p=>personId(p)===id)}
@@ -790,17 +987,69 @@ function carryYesterdaySpecial(){showToast('休假分類已依正式紀錄自動
 function carryYesterdayDuties(){const prev=dayData(addDays(currentDate,-1)),now=dayData(currentDate),source=(prev.duties||[]).filter(x=>x.dutyIndex!==null&&x.dutyIndex!==undefined);if(!source.length){showToast('昨日沒有勤務可帶入');return}if((now.duties||[]).some(x=>x.dutyIndex!==null&&x.dutyIndex!==undefined)&&!confirm('今日已有勤務，確定以昨日勤務配置取代？\n人員不會帶入。'))return;now.duties=source.map(x=>({dutyIndex:x.dutyIndex,name:x.name||settings.duties[x.dutyIndex]?.name||'',paint:JSON.parse(JSON.stringify(x.paint||settings.duties[x.dutyIndex]?.paint||{})),outside:x.outside??settings.duties[x.dutyIndex]?.outside??false,people:[]}));now.dutyCount=Math.max(1,Math.min(20,now.duties.length));saveSchedule();renderSchedule();renderNewPages();showToast('已帶入昨日勤務・人員已清空')}
 function carryRoutineDuties(){const previous=schedule.days[addDays(currentDate,-1)],watch=previous?.systems?.duty_watch,helper=previous?.systems?.kitchen_help;if(!watch&&!helper){showToast('昨日沒有值星或幫廚可帶入');return}const targetWatch=sysDay(currentDate,'duty_watch'),targetHelper=sysDay(currentDate,'kitchen_help');targetWatch.handover=!!watch?.handover;if(targetWatch.handover){targetWatch.people=[...(watch?.people||[])].slice(0,1);targetWatch.pmPeople=[...(watch?.pmPeople||[])].slice(0,1)}else{targetWatch.people=[...(watch?.people||[])].slice(0,2);targetWatch.pmPeople=[]}targetHelper.people=[...(helper?.people||[])].slice(0,1);saveSchedule();refreshAll();const count=targetWatch.people.length+targetWatch.pmPeople.length+targetHelper.people.length;showToast('已帶入常態人員 '+count+' 員')}
 function timed(ds,a,b){const parse=v=>v==='2400'?1440:parseHHMM(v),pa=parse(a),pb=parse(b),base=new Date(ds+'T00:00:00').getTime();if(pa===null||pb===null)return null;let s=base+pa*60000,e=base+pb*60000;if(e<=s)e+=86400000;return[s,e]}
-function specialIntervalsFor(id,ds){const d=dayData(ds).special,p=personById(id),a=[];const push=(time,kind,reason,priority=50)=>{if(time)a.push({s:time[0],e:time[1],kind,reason,priority})};if(d.standby.includes(id))push(timed(ds,'0000','2400'),'standby','待命班・不得離營',25);if(d.leave_home.includes(id))push(timed(ds,'0000','2400'),'absent','返台休',80);if(d.leave_local.includes(id))push(timed(ds,'0000','2400'),'absent','在馬休',80);if(d.training.includes(id))push(timed(ds,'0000','2400'),'absent','受訓',80);if(d.recruitment.includes(id))push(timed(ds,'0000','2400'),'absent','招募',80);if(d.flight_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','今日機休待離營',60);push(timed(ds,'0800','2400'),'absent','今日機休',80)}if(d.ship_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','今日船休待離營',60);push(timed(ds,'0800','2400'),'absent','今日船休',80)}if(d.night_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','夜航待離營',60);push(timed(ds,'0800','2400'),'absent','夜航',80)}if(d.flight_today.includes(id))push(timed(ds,'0000','2400'),'absent','今日機收',80);if(d.ship_today.includes(id))push(timed(ds,'0000','2400'),'absent','今日船收',80);if(d.flight_yesterday.includes(id)){push(timed(ds,'0000','0600'),'absent','昨日機收',80);push(timed(ds,'0600','0740'),'callable','機收待收假',60)}if(d.ship_yesterday.includes(id)){push(timed(ds,'0000','0600'),'absent','昨日船收',80);push(timed(ds,'0600','1000'),'callable','船收待收假',60)}return a}
+function specialIntervalsFor(id,ds){const d=dayData(ds).special,p=personById(id),a=[];const push=(time,kind,reason,priority=50)=>{if(time)a.push({s:time[0],e:time[1],kind,reason,priority})};if(d.standby.includes(id))push(timed(ds,'0000','2400'),'standby','待命班・不得離營',25);if(d.leave_home.includes(id))push(timed(ds,'0000','2400'),'absent','返台休',80);if(d.leave_local.includes(id))push(timed(ds,'0000','2400'),'absent','在馬休',80);if(d.training.includes(id))push(timed(ds,'0000','2400'),'absent','受訓',80);if(d.recruitment.includes(id))push(timed(ds,'0000','2400'),'absent','招募',80);for(const key of ['not_arrived','transfer_out'])if(d[key].includes(id))push(timed(ds,'0000','2400'),'absent',SPECIAL_ZONES[key],80);if(d.flight_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','今日機休待離營',60);push(timed(ds,'0800','2400'),'absent','今日機休',80)}if(d.ship_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','今日船休待離營',60);push(timed(ds,'0800','2400'),'absent','今日船休',80)}if(d.night_leave_today.includes(id)){push(timed(ds,'0600','0800'),'callable','夜航待離營',60);push(timed(ds,'0800','2400'),'absent','夜航',80)}if(d.flight_today.includes(id))push(timed(ds,'0000','2400'),'absent','今日機收',80);if(d.ship_today.includes(id))push(timed(ds,'0000','2400'),'absent','今日船收',80);if(d.flight_yesterday.includes(id)){push(timed(ds,'0000','0600'),'absent','昨日機收',80);if(!islandStartInfo(id,ds).returned)push(timed(ds,'0600','0740'),'callable','機收待收假',60)}if(d.ship_yesterday.includes(id)){push(timed(ds,'0000','0600'),'absent','昨日船收',80);if(!islandStartInfo(id,ds).returned)push(timed(ds,'0600','1000'),'callable','船收待收假',60)}return a}
 function manpowerSlots(){const n=settings.manpower.span*60/settings.manpower.grain,start=new Date(currentDate+'T00:00:00').getTime();return Array.from({length:n},(_,i)=>[start+i*settings.manpower.grain*60000,start+(i+1)*settings.manpower.grain*60000])}
 function timelineLabel(ms){const d=new Date(ms);return String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+(d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):'')}
 function compactTimeLabel(ms){const d=new Date(ms);return d.getMinutes()?String(d.getMinutes()).padStart(2,'0'):String(d.getHours()).padStart(2,'0')}
-function wholeDayAbsent(p,ds){const id=personId(p),d=dayData(ds).special;return['leave_home','leave_local','training','recruitment','flight_today','ship_today'].some(k=>d[k].includes(id))}
-function renderPersonTimeline(){availabilityEventsCache=new Map();const slots=manpowerSlots(),all=allNamedPeople().filter(p=>!p.ignore).sort((a,b)=>(a.rosterOrder??a.index)-(b.rosterOrder??b.index)),people=all.filter(p=>!wholeDayAbsent(p,currentDate)).concat(all.filter(p=>wholeDayAbsent(p,currentDate))),cols='68px repeat('+slots.length+',22px)',dateGroups=[];slots.forEach(([s])=>{const d=new Date(s),key=ymd(d),last=dateGroups.at(-1);if(last?.key===key)last.count++;else dateGroups.push({key,count:1,label:String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')})});let dates='<div class="timelineRow timelineHead timelineDateRow" style="grid-template-columns:'+cols+'"><div class="timelineName">日期</div>'+dateGroups.map(x=>'<div class="timelineDateCell" style="grid-column:span '+x.count+'">'+x.label+'</div>').join('')+'</div>',times='<div class="timelineRow timelineHead timelineTimeRow" style="grid-template-columns:'+cols+'"><div class="timelineName">人員</div>'+slots.map(([s])=>{const half=new Date(s).getMinutes()!==0;return'<div class="timelineCell timelineTimeCell '+(half?'halfHour':'fullHour')+'">'+compactTimeLabel(s)+'</div>'}).join('')+'</div>',h=dates+times;people.forEach(p=>{const absent=wholeDayAbsent(p,currentDate);h+='<div class="timelineRow '+(absent?'timelineAbsent':'')+'" style="grid-template-columns:'+cols+'"><div class="timelineName">'+escapeHtml(p.name)+'</div>'+slots.map(([s,e])=>{const a=aggregatePerson(personId(p),s,e);let kind=a.kind;const hour=new Date(s).getHours();if(kind==='green'&&(hour>=22||hour<6))kind='sleep';return'<button class="timelineCell state-'+kind+'" data-timeline-person="'+escapeAttr(personId(p))+'" data-timeline-time="'+s+'" title="'+escapeAttr(a.reasons.join('、'))+'"></button>'}).join('')+'</div>'});document.getElementById('personTimeline').innerHTML=h;availabilityEventsCache=null}
-function renderManpowerTimeline(){availabilityEventsCache=new Map();const slots=manpowerSlots(),people=allNamedPeople().filter(p=>!p.ignore).sort((a,b)=>(a.rosterOrder??a.index)-(b.rosterOrder??b.index)),order={green:0,standby:1,yellow:2,callable:3,blue:4,guard:5,duty:6};document.getElementById('manpowerTimeline').innerHTML='<div class="availabilityBoard">'+slots.map(([s,e])=>{const shown=people.map((p,i)=>({p,i,state:aggregatePerson(personId(p),s,e).kind})).filter(x=>x.state!=='absent').sort((a,b)=>(order[a.state]??9)-(order[b.state]??9)||a.i-b.i),d=new Date(s),date=String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0'),time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return'<div class="availabilityColumn"><div class="availabilityTime"><span>'+date+'</span><strong>'+time+'</strong></div>'+(shown.map(x=>'<button class="availabilityName state-'+x.state+'" data-availability-person="'+escapeAttr(personId(x.p))+'" data-availability-time="'+s+'">'+escapeHtml(x.p.name)+'</button>').join('')||'<div class="availabilityEmpty">無人員</div>')+'</div>'}).join('')+'</div>';availabilityEventsCache=null}
-function renderOutside(){const d=dayData(currentDate),next=dayData(addDays(currentDate,1)),allowed=[],blocked=[],islandExempt=[],leaveExempt=[],leaveKeys=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','ship_today'],evening=timed(currentDate,'1800','2200');allNamedPeople().filter(p=>!p.ignore).forEach(p=>{const id=personId(p),leaveKey=leaveKeys.find(k=>d.special[k].includes(id));if(leaveKey){leaveExempt.push([p,SPECIAL_ZONES[leaveKey]]);return}const reasons=[];if(p.noOutside)reasons.push('無外散');if(d.special.overnight.includes(id))reasons.push('外宿（獨立資格）');if(d.special.standby.includes(id))reasons.push('待命班');if(next.guards.some(g=>(g.personId?g.personId===id:g.person===p.name)&&g.type==='夜哨'))reasons.push('明日夜哨');const eveningGuard=d.guards.some(g=>{if(g.personId?g.personId!==id:g.person!==p.name)return false;const off=Number(settings.guardPoints?.[g.guardPoint]?.offset)||0,delta=Math.round(off*60)*60000;return g.start+delta<evening[1]&&evening[0]<g.end+delta});if(eveningGuard)reasons.push('今日18–22衛哨');if(reasons.length)blocked.push([p,reasons]);else if(d.special.island_pm.includes(id)||d.special.island_full.includes(id))islandExempt.push([p,d.special.island_full.includes(id)?'全島':'下半島']);else allowed.push(p)});document.getElementById('outsideResult').innerHTML='<div class="card outsideGroup"><div class="sectionTitle"><span>今日外散名單</span><span>'+manpowerCountText(allowed.map(personId))+'</span></div><div class="controlChips">'+allowed.map(p=>personChip(p,'','span')).join('')+'</div></div><div class="card outsideGroup"><div class="sectionTitle r">禁止外散・'+blocked.length+'員</div>'+blocked.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+' <span class="outsideReason">'+escapeHtml(r.join('、'))+'</span></div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle y">島休資格免列・'+islandExempt.length+'員</div>'+islandExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle">休假／任務免列・'+leaveExempt.length+'員</div>'+leaveExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div>'}
+function wholeDayAbsent(p,ds){const id=personId(p),d=dayData(ds).special;return['leave_home','leave_local','training','recruitment','flight_today','ship_today','not_arrived','transfer_out'].some(k=>d[k].includes(id))}
+const dutyStateColors={green:'#24472d',sleep:'#4a4d52',yellow:'#5c4c20',standby:'#50376d',callable:'#70451f',blue:'#244b70',guard:'#8b3038',duty:'#dc4b55',absent:'#08090b',overnight:'#17131f'};
+function availabilityEventsFor(id,ds){
+ const key=id+'|'+ds;let events=availabilityEventsCache?.get(key);
+ if(!events){events=manpowerEvents(id,addDays(ds,-1),addDays(ds,1));availabilityEventsCache?.set(key,events);}return events;
+}
+function dutyClock(ms){return hhmmFromMs(ms).replace(':','');}
+function dutyReminderEvents(id,base){
+ const ds=ymd(new Date(base)),events=availabilityEventsFor(id,ds).filter(e=>e.assignment&&e.kind!=='blue').sort((a,b)=>a.s-b.s||a.e-b.e),runs=[];
+ for(const e of events){const key=e.assignmentKey||e.reason,last=runs.findLast(x=>x.key===key);if(last&&e.s<=last.e)last.e=Math.max(last.e,e.e);else runs.push({...e,key});}
+ return runs;
+}
+function rollNearEmoji(id,base){
+ const events=dutyReminderEvents(id,base),label=e=>String(e.reason||'勤務').replace(/\s+\d{2}(?:\d{2})?-\d{2}(?:\d{2})?.*$/,'');
+ const ended=events.filter(e=>e.e<=base&&base-e.e<=15*60000).sort((a,b)=>b.e-a.e),up=events.filter(e=>e.s>base&&e.s-base<=30*60000).sort((a,b)=>a.s-b.s);
+ return[...new Set([...ended.map(e=>'↩️'+dutyClock(e.e)+label(e)+'結束'),...up.map(e=>'⏳'+dutyClock(e.s)+label(e))])].join('｜');
+}
+function aggregatePerson(identity,s,e){
+ const rank={green:0,standby:1,yellow:2,callable:3,blue:2,absent:4,overnight:4,guard:6,duty:6},cuts=new Set([s,e]),reasons=new Set();let best=null,conflict=false;
+ for(let ds=ymd(new Date(s)),last=ymd(new Date(e-1));ds<=last;ds=addDays(ds,1)){
+  for(const event of availabilityEventsFor(identity,ds))for(const n of [event.s,event.e])if(n>s&&n<e)cuts.add(n);
+  for(const h of [0,6,22]){const n=absMs(ds,h);if(n>s&&n<e)cuts.add(n);}
+ }
+ const points=[...cuts].sort((a,b)=>a-b),segments=[];
+ for(let i=0;i<points.length-1;i++){
+  const a=points[i],b=points[i+1],r=resolvedPerson(identity,a),hour=new Date(a).getHours();
+  if(!best||(r.assignment&&!best.assignment)||(r.assignment===best.assignment&&(rank[r.kind]??0)>(rank[best.kind]??0)))best=r;
+  for(const event of r.events)reasons.add(event.reason);if(!r.events.length)reasons.add(r.reason);conflict||=r.conflict;
+  const visual=r.kind==='green'&&(hour>=22||hour<6)?'sleep':r.kind,others=[...new Set(r.events.map(x=>x.kind).filter(k=>k!==r.kind))];
+  const last=segments.at(-1);if(last&&last.visual===visual&&last.others.join()===others.join())last.e=b;else segments.push({s:a,e:b,kind:r.kind,visual,others});
+ }
+ return{kind:best?.kind||'green',assignment:!!best?.assignment,reasons:[...reasons],conflict,segments};
+}
+function dutyPaint(segments,s,e){
+ const percentage=n=>Math.max(0,Math.min(100,(n-s)*100/(e-s))).toFixed(3)+'%',color=k=>dutyStateColors[k]||dutyStateColors.green;
+ const stops=segments.map(x=>color(x.visual||x.kind)+' '+percentage(x.s)+' '+percentage(x.e));
+ const style=segments.length>1?'background:linear-gradient(90deg,'+stops.join(',')+')!important;':'';
+ const overlap=segments.some(x=>x.others?.length),secondary=[];
+ if(overlap)for(const x of segments){const ks=x.others.length?x.others:[null];ks.forEach((kind,i)=>secondary.push((kind?color(kind):'transparent')+' '+percentage(x.s+(x.e-x.s)*i/ks.length)+' '+percentage(x.s+(x.e-x.s)*(i+1)/ks.length)));}
+ return{style,overlap:overlap?'<span class="dutyOverlapStrip" aria-hidden="true" style="background:linear-gradient(90deg,'+secondary.join(',')+')"></span>':''};
+}
+function rollPreview(id,base,now,r){
+ const limit=base+30*60000,cuts=new Set();
+ for(const ds of [ymd(new Date(base)),ymd(new Date(limit))])for(const event of availabilityEventsFor(id,ds))for(const n of [event.s,event.e])if(n>base&&n<=limit)cuts.add(n);
+ const states=[{kind:now.kind,group:now.group,note:now.note,time:base}],signature=x=>[x.kind,x.group,x.note].join('|');
+ for(const time of [...cuts].sort((a,b)=>a-b)){
+  const rr=resolvedPerson(id,time),next=rollClassify(rollAwayCategory(id,time),rollIslandCategory(id,time),rr);
+  if(signature(next)!==signature(states.at(-1))){states.push({...next,time});if(states.length===3)break;}
+ }
+ const segments=states.map((x,i)=>({s:i,e:i+1,kind:x.kind,visual:x.kind,others:i===0?[...new Set(r.events.map(e=>e.kind).filter(k=>k!==now.kind))]:[]})),paint=dutyPaint(segments,0,segments.length);
+ return{paint,note:states.slice(1).map(x=>dutyClock(x.time)+'→'+x.group).join('｜'),count:states.length};
+}
+
+function renderPersonTimeline(){availabilityEventsCache=new Map();const slots=manpowerSlots(),all=allNamedPeople().filter(p=>!p.ignore).sort((a,b)=>(a.rosterOrder??a.index)-(b.rosterOrder??b.index)),people=all.filter(p=>!wholeDayAbsent(p,currentDate)).concat(all.filter(p=>wholeDayAbsent(p,currentDate))),cols='68px repeat('+slots.length+',22px)',dateGroups=[];slots.forEach(([s])=>{const d=new Date(s),key=ymd(d),last=dateGroups.at(-1);if(last?.key===key)last.count++;else dateGroups.push({key,count:1,label:String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')})});let dates='<div class="timelineRow timelineHead timelineDateRow" style="grid-template-columns:'+cols+'"><div class="timelineName">日期</div>'+dateGroups.map(x=>'<div class="timelineDateCell" style="grid-column:span '+x.count+'">'+x.label+'</div>').join('')+'</div>',times='<div class="timelineRow timelineHead timelineTimeRow" style="grid-template-columns:'+cols+'"><div class="timelineName">人員</div>'+slots.map(([s])=>{const half=new Date(s).getMinutes()!==0;return'<div class="timelineCell timelineTimeCell '+(half?'halfHour':'fullHour')+'">'+compactTimeLabel(s)+'</div>'}).join('')+'</div>',h=dates+times;people.forEach(p=>{const absent=wholeDayAbsent(p,currentDate);h+='<div class="timelineRow '+(absent?'timelineAbsent':'')+'" style="grid-template-columns:'+cols+'"><div class="timelineName">'+escapeHtml(p.name)+'</div>'+slots.map(([s,e])=>{const a=aggregatePerson(personId(p),s,e);let kind=a.kind;const hour=new Date(s).getHours();if(kind==='green'&&(hour>=22||hour<6))kind='sleep';const paint=dutyPaint(a.segments,s,e);return'<button style="'+escapeAttr(paint.style)+'" class="timelineCell state-'+kind+'" data-timeline-person="'+escapeAttr(personId(p))+'" data-timeline-time="'+s+'" title="'+escapeAttr(a.reasons.join('、')+(a.conflict?'｜⚠ 同時狀態重疊':''))+'">'+paint.overlap+'</button>'}).join('')+'</div>'});document.getElementById('personTimeline').innerHTML=h;availabilityEventsCache=null}
+function renderManpowerTimeline(){availabilityEventsCache=new Map();const slots=manpowerSlots(),people=allNamedPeople().filter(p=>!p.ignore).sort((a,b)=>(a.rosterOrder??a.index)-(b.rosterOrder??b.index)),order={green:0,standby:1,yellow:2,callable:3,blue:4,guard:5,duty:6};document.getElementById('manpowerTimeline').innerHTML='<div class="availabilityBoard">'+slots.map(([s,e])=>{const shown=people.map((p,i)=>{const a=aggregatePerson(personId(p),s,e);return{p,i,state:a.kind,a,paint:dutyPaint(a.segments,s,e)}}).filter(x=>x.a.segments.some(part=>part.kind!=='absent')).sort((a,b)=>(order[a.state]??9)-(order[b.state]??9)||a.i-b.i),d=new Date(s),date=String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0'),time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return'<div class="availabilityColumn"><div class="availabilityTime"><span>'+date+'</span><strong>'+time+'</strong></div>'+(shown.map(x=>'<button style="'+escapeAttr(x.paint.style)+'" title="'+escapeAttr(x.a.reasons.join('、')+(x.a.conflict?'｜⚠ 同時狀態重疊':''))+'" class="availabilityName state-'+x.state+'" data-availability-person="'+escapeAttr(personId(x.p))+'" data-availability-time="'+s+'">'+escapeHtml(x.p.name)+x.paint.overlap+'</button>').join('')||'<div class="availabilityEmpty">無人員</div>')+'</div>'}).join('')+'</div>';availabilityEventsCache=null}
+function renderOutside(){const d=dayData(currentDate),next=dayData(addDays(currentDate,1)),allowed=[],blocked=[],islandExempt=[],leaveExempt=[],leaveKeys=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','ship_today','not_arrived','transfer_out'],evening=timed(currentDate,'1800','2200');allNamedPeople().filter(p=>!p.ignore).forEach(p=>{const id=personId(p),leaveKey=leaveKeys.find(k=>d.special[k].includes(id));if(leaveKey){leaveExempt.push([p,SPECIAL_ZONES[leaveKey]]);return}const reasons=[];if(p.noOutside)reasons.push('無外散');if(d.special.overnight.includes(id))reasons.push('外宿（獨立資格）');if(d.special.standby.includes(id))reasons.push('待命班');if(next.guards.some(g=>(g.personId?g.personId===id:g.person===p.name)&&g.type==='夜哨'))reasons.push('明日夜哨');const eveningGuard=d.guards.some(g=>{if(g.personId?g.personId!==id:g.person!==p.name)return false;const off=Number(settings.guardPoints?.[g.guardPoint]?.offset)||0,delta=Math.round(off*60)*60000;return g.start+delta<evening[1]&&evening[0]<g.end+delta});if(eveningGuard)reasons.push('今日18–22衛哨');if(reasons.length)blocked.push([p,reasons]);else if(d.special.island_pm.includes(id)||d.special.island_full.includes(id))islandExempt.push([p,d.special.island_full.includes(id)?'全島':'下半島']);else allowed.push(p)});document.getElementById('outsideResult').innerHTML='<div class="card outsideGroup"><div class="sectionTitle"><span>今日外散名單</span><span>'+manpowerCountText(allowed.map(personId))+'</span></div><div class="controlChips">'+allowed.map(p=>personChip(p,'','span')).join('')+'</div></div><div class="card outsideGroup"><div class="sectionTitle r">禁止外散・'+blocked.length+'員</div>'+blocked.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+' <span class="outsideReason">'+escapeHtml(r.join('、'))+'</span></div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle y">島休資格免列・'+islandExempt.length+'員</div>'+islandExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle">休假／任務免列・'+leaveExempt.length+'員</div>'+leaveExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div>'}
 const baseRenderOutside=renderOutside;
 renderOutside=function(){
-  const d=dayData(currentDate),next=dayData(addDays(currentDate,1)),allowed=[],blocked=[],islandExempt=[],leaveExempt=[],leaveKeys=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','ship_today'],evening=timed(currentDate,'1800','2200');
+  const d=dayData(currentDate),next=dayData(addDays(currentDate,1)),allowed=[],blocked=[],islandExempt=[],leaveExempt=[],leaveKeys=['leave_home','leave_local','training','recruitment','flight_leave_today','ship_leave_today','night_leave_today','flight_today','ship_today','not_arrived','transfer_out'],evening=timed(currentDate,'1800','2200');
   allNamedPeople().filter(p=>!p.ignore).forEach(p=>{const id=personId(p),leaveKey=leaveKeys.find(k=>d.special[k].includes(id));if(leaveKey){leaveExempt.push([p,SPECIAL_ZONES[leaveKey]]);return}const reasons=[];if(p.noOutside)reasons.push('無外散');if(d.special.overnight.includes(id))reasons.push('外宿（獨立資格）');if(d.special.standby.includes(id))reasons.push('待命班');if(d.special.duty_watch.includes(id))reasons.push('值星');if(next.guards.some(g=>(g.personId?g.personId===id:g.person===p.name)&&g.type==='夜哨'))reasons.push('明日夜哨');const eveningGuard=d.guards.some(g=>{if(g.personId?g.personId!==id:g.person!==p.name)return false;const off=Number(settings.guardPoints?.[g.guardPoint]?.offset)||0,delta=Math.round(off*60)*60000;return g.start+delta<evening[1]&&evening[0]<g.end+delta});if(eveningGuard)reasons.push('今日18–22衛哨');if(reasons.length)blocked.push([p,reasons]);else if(d.special.island_pm.includes(id)||d.special.island_full.includes(id))islandExempt.push([p,d.special.island_full.includes(id)?'全島':'下半島']);else allowed.push(p)});
   document.getElementById('outsideResult').innerHTML='<div class="card outsideGroup"><div class="sectionTitle"><span>今日外散名單</span><span>'+manpowerCountText(allowed.map(personId))+'</span></div><div class="controlChips">'+allowed.map(p=>personChip(p,'','span')).join('')+'</div></div><div class="card outsideGroup"><div class="sectionTitle r">禁止外散・'+blocked.length+'員</div>'+blocked.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+' <span class="outsideReason">'+escapeHtml(r.join('、'))+'</span></div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle y">島休資格免列・'+islandExempt.length+'員</div>'+islandExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div><div class="card outsideGroup"><div class="sectionTitle">休假／任務免列・'+leaveExempt.length+'員</div>'+leaveExempt.map(([p,r])=>'<div>'+escapeHtml((p.rank?p.rank+' ':'')+p.name)+'｜'+r+'</div>').join('')+'</div>';
 };
@@ -808,29 +1057,90 @@ function showTimelineDetail(title,lines){document.getElementById('timelineDetail
 function renderNewPages(){renderManpowerControl();renderOutside();if(document.getElementById('personTimelinePage').classList.contains('active'))renderPersonTimeline();if(document.getElementById('manpowerTimelinePage').classList.contains('active'))renderManpowerTimeline()}
 function hhmmNow(){const d=new Date();return String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')}
 function cleanHHMM(v){v=String(v||'').replace(/\D/g,'').slice(0,4);if(v.length!==4)return null;const h=+v.slice(0,2),m=+v.slice(2);return(h>23||m>59)?null:{h,m}}
-function rollAwayCategory(id,base){const d=dayData(currentDate).special,minute=Math.floor((base-new Date(currentDate+'T00:00:00').getTime())/60000),rules=[['leave_home','返台休',0,1440],['leave_local','在馬休',0,1440],['training','受訓',0,1440],['recruitment','招募',0,1440],['flight_leave_today','今日機休',360,1440],['ship_leave_today','今日船休',360,1440],['night_leave_today','夜航',360,1440],['flight_today','今日機收',0,1440],['ship_today','今日船收',0,1440],['flight_yesterday','昨日機收',0,460],['ship_yesterday','昨日船收',0,600]];for(const[k,label,s,e]of rules)if(d[k].includes(id)&&minute>=s&&minute<e)return{group:label,note:''};return null}
-function rollNearEmoji(name,base){const ev=manpowerEvents(name,addDays(currentDate,-1),addDays(currentDate,1)).filter(x=>x.assignment),ended=ev.filter(x=>x.e<=base&&base-x.e<=15*60000).sort((a,b)=>b.e-a.e)[0],up=ev.filter(x=>x.s>base&&x.s-base<=15*60000).sort((a,b)=>a.s-b.s)[0];return ended?'↩️':up?'⏳':''}
+function rollAwayCategory(id,base){const ds=ymd(new Date(base)),d=dayData(ds).special,minute=Math.floor((base-new Date(ds+'T00:00:00').getTime())/60000);if(minute>=360&&(d.flight_yesterday.includes(id)||d.ship_yesterday.includes(id))&&islandStartInfo(id,ds).returned)return null;const rules=[['not_arrived','未到',0,1440],['transfer_out','離籍',0,1440],['leave_home','返台休',0,1440],['leave_local','在馬休',0,1440],['training','受訓',0,1440],['recruitment','招募',0,1440],['flight_leave_today','今日機休',360,1440],['ship_leave_today','今日船休',360,1440],['night_leave_today','夜航',360,1440],['flight_today','今日機收',0,1440],['ship_today','今日船收',0,1440],['flight_yesterday','昨日機收',0,460],['ship_yesterday','昨日船收',0,360]];for(const[k,label,s,e]of rules)if(d[k].includes(id)&&minute>=s&&minute<e)return{group:label,note:''};if(d.ship_yesterday.includes(id)&&minute>=360&&minute<600)return{zone:'incident',group:'限制調度',note:'船收待收假 0600–1000',kind:'callable'};return null}
+
 function rollHeader(title,rows,groups){const ids=rows.map(x=>personId(x.p)),sub=groups.length?'<div class="rollStatsLines">'+groups.map(g=>'<div>'+escapeHtml(g.name)+' '+manpowerCountText(g.rows.map(x=>personId(x.p)))+'</div>').join('')+'</div>':'';return title+' '+manpowerCountText(ids)+sub}
 function rollIncidentGroup(r){if(r.kind==='guard')return'衛哨';if(r.kind==='blue')return'補休';if(r.kind==='duty')return String(r.reason||'勤務').replace(/\s+\d{1,4}-\d{1,4}.*$/,'')||'勤務';return r.reason||'其他事故'}
 function rollAwayHeader(rows){const by=name=>rows.filter(x=>x.group===name),training=by('受訓'),recruit=by('招募'),vacationNames=['今日機休','今日船休','返台休','今日機收','今日船收'],vacation=rows.filter(x=>vacationNames.includes(x.group)),taiwan=[...training,...recruit,...vacation],returning=rows.filter(x=>['昨日機收','昨日船收'].includes(x.group)),lines=[['在台',taiwan,''],['受訓',training,''],['招募',recruit,''],['休假',vacation,'']];vacationNames.forEach(n=>lines.push([n,by(n),'rollSubLayer']));if(returning.length)lines.push(['待收假',returning,'']);const local=by('在馬休');if(local.length)lines.push(['在馬休',local,'']);return'返台區 '+manpowerCountText(rows.map(x=>personId(x.p)))+'<div class="rollStatsLines">'+lines.filter(x=>x[1].length).map(([n,a,c])=>'<div class="'+c+'">'+n+' '+manpowerCountText(a.map(x=>personId(x.p)))+'</div>').join('')+'</div>'}
-function renderRollSection(target,rows,grouped=false){const el=document.getElementById(target);if(!rows.length){el.innerHTML='<div class="rollEmpty">目前無人員</div>';return[]}const groups=[];if(grouped){rows.forEach(x=>{let g=groups.find(q=>q.name===x.group);if(!g){g={name:x.group,rows:[]};groups.push(g)}g.rows.push(x)})}else groups.push({name:'',rows});el.innerHTML=groups.map(g=>(g.name?'<div class="rollGroupTitle">'+escapeHtml(g.name)+'｜'+manpowerCountText(g.rows.map(x=>personId(x.p)))+'</div>':'')+g.rows.map(x=>'<div class="rollPerson state-'+x.kind+(dayData(currentDate).checks[personId(x.p)]?' checked':'')+'" data-checkperson="'+escapeAttr(personId(x.p))+'"><span>'+escapeHtml(x.p.name)+(target==='rollIncident'?'：':'')+'</span><span class="statusline">'+escapeHtml([x.note,x.emoji,x.conflict?'⚠️':''].filter(Boolean).join(' '))+'</span></div>').join('')).join('');return groups}
+function renderRollSection(target,rows,grouped=false){const el=document.getElementById(target);if(!rows.length){el.innerHTML='<div class="rollEmpty">目前無人員</div>';return[]}const groups=[];if(grouped){rows.forEach(x=>{let g=groups.find(q=>q.name===x.group);if(!g){g={name:x.group,rows:[]};groups.push(g)}g.rows.push(x)})}else groups.push({name:'',rows});el.innerHTML=groups.map(g=>(g.name?'<div class="rollGroupTitle">'+escapeHtml(g.name)+'｜'+manpowerCountText(g.rows.map(x=>personId(x.p)))+'</div>':'')+g.rows.map(x=>'<div class="rollPerson state-'+x.kind+(dayData(currentDate).checks[personId(x.p)]?' checked':'')+'" style="'+escapeAttr(x.preview?.paint.style||'')+'" data-checkperson="'+escapeAttr(personId(x.p))+'"><span>'+escapeHtml(x.p.name)+(target==='rollIncident'?'：':'')+'</span><span class="statusline">'+escapeHtml([x.note,x.emoji,x.preview?.note,x.conflict?'⚠️':''].filter(Boolean).join(' '))+'</span>'+(x.preview?.paint.overlap||'')+'</div>').join('')).join('');return groups}
 function incidentTimeNote(r){const spans=r.events.filter(e=>e.assignment&&e.kind===r.kind).map(e=>shortRange(e.s,e.e));return[...new Set(spans)].join('、')||r.reason}
+// A single primary bucket per person; overlapping rest remains a note.
+function rollClassify(away,island,r){
+ const events=r.events,red=events.filter(e=>e.assignment&&['guard','duty'].includes(e.kind)),blue=events.filter(e=>e.kind==='blue'),yellow=events.filter(e=>e.assignment&&['yellow','standby'].includes(e.kind));
+ const labels=items=>[...new Set(items.map(e=>e.reason+' '+shortRange(e.s,e.e)))].join('、');
+ const rest=labels(blue).replace(/(?:衛哨)?補休\s*/g,'');
+ const join=items=>[...new Set(items.filter(Boolean))].join('｜');
+ const islandNote=island?join([island.group,island.note]):'';
+ const waitNote=away?.zone==='incident'?away.note:'';
+ // Today departures belong to the return-to-Taiwan list from 0600 even while
+ // their existing dispatch interval is still "waiting to depart".
+ if(away&&away.zone!=='incident')return{zone:'away',group:away.group,note:join([away.note,islandNote,blue.length?'另有補休 '+rest:'']),kind:'absent'};
+ if(red.length){
+  const guard=red.find(e=>e.kind==='guard'),lead=guard||red[0],group=guard?'衛哨':lead.reason||'勤務';
+  const note=guard?[...new Set(red.map(e=>e.kind==='guard'?e.reason.replace(/^衛哨\s*/,''):e.reason+' '+shortRange(e.s,e.e)))].join('、'):labels(red);
+  return{zone:'incident',group,note:join([note,islandNote,blue.length?'另有補休 '+rest:'',waitNote]),kind:lead.kind};
+ }
+ if(island)return{zone:'incident',group:island.group,note:join([island.note,blue.length?'另有補休 '+rest:'',waitNote]),kind:island.kind||'callable'};
+ if(blue.length)return{zone:'incident',group:'補休',note:join([rest,waitNote]),kind:'blue'};
+ if(away?.zone==='incident')return{zone:'incident',group:away.group,note:away.note,kind:away.kind};
+ if(yellow.length)return{zone:'stay',group:'應到',note:labels(yellow),kind:yellow.some(e=>e.kind==='standby')?'standby':'yellow'};
+ if(r.kind==='callable'||r.kind==='overnight')return{zone:'incident',group:'限制調度',note:r.reason,kind:r.kind};
+ return{zone:'stay',group:'應到',note:'',kind:'green'};
+}
+
+// This override belongs only to the selected date's rollcall. It is never a
+// planner, duty assignment, or availability event.
+let rollClickMode='check',rollManualDate='',rollManualQueue=Promise.resolve();
+function rollManualMap(ds=currentDate){
+ const value=schedule.days[ds]?.rollManualIncidents;
+ return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+}
+function rollHasManual(id,ds=currentDate){const map=rollManualMap(ds);return Object.hasOwn(map,id)&&map[id]===1;}
+function rollManualControls(){
+ if(rollManualDate!==currentDate){rollManualDate=currentDate;rollClickMode='check';}
+ const ids=new Set(allNamedPeople().filter(p=>!p.ignore).map(personId)),count=[...ids].filter(id=>rollHasManual(id)).length;
+ for(const [id,mode]of [['rollCheckMode','check'],['rollIncidentMode','incident']]){
+  const button=document.getElementById(id);button.classList.toggle('active',rollClickMode===mode);button.setAttribute('aria-pressed',String(rollClickMode===mode));
+ }
+ document.getElementById('rollManualCount').textContent='臨時事故 '+count+' 人';
+ document.getElementById('rollManualHint').textContent=rollClickMode==='incident'?'點人名：標記／解除臨時事故':'點人名：確認點到';
+ document.getElementById('rollManualTools').dataset.mode=rollClickMode;
+ document.getElementById('rollManualClear').disabled=!Object.values(rollManualMap()).some(v=>v===1);
+}
+function rollSetMode(mode){rollManualDate=currentDate;rollClickMode=mode;rollManualControls();}
+function rollApplyManual(id,automatic){
+ if(!rollHasManual(id))return automatic;
+ return{zone:'incident',group:'臨時事故',kind:'callable',note:'自動分類：'+automatic.group+(automatic.note?'｜'+automatic.note:'')};
+}
+function rollMutateManual(ds,change){
+ const job=rollManualQueue.then(async()=>{
+  if(!ops.canWrite()){showToast('工具已暫停，請重新載入後操作');return false;}
+  const day=dayData(ds),had=Object.hasOwn(day,'rollManualIncidents'),before=structuredClone(rollManualMap(ds)),next=structuredClone(before);
+  change(next);if(Object.keys(next).length)day.rollManualIncidents=next;else delete day.rollManualIncidents;
+  if(currentDate===ds)renderRollcall();
+  try{if(!await saveSchedule(ds))throw Error('臨時事故未能保存，已恢復原狀');return true;}
+  catch(error){if(had)day.rollManualIncidents=before;else delete day.rollManualIncidents;if(currentDate===ds)renderRollcall();showToast(error.message);return false;}
+ });
+ rollManualQueue=job.catch(error=>{showToast(error.message);return false;});return rollManualQueue;
+}
+function rollToggleManual(id,ds=currentDate){
+ return rollMutateManual(ds,map=>{if(Object.hasOwn(map,id)&&map[id]===1)delete map[id];else Object.defineProperty(map,id,{value:1,writable:true,enumerable:true,configurable:true});});
+}
+function rollClearManual(){
+ const ds=currentDate,count=Object.values(rollManualMap(ds)).filter(v=>v===1).length;if(!count)return Promise.resolve(false);
+ if(!confirm('清除 '+ds+' 的 '+count+' 筆臨時事故標記？'))return Promise.resolve(false);
+ return rollMutateManual(ds,map=>{for(const id of Object.keys(map))delete map[id];});
+}
+
 function renderRollcall(){
+ rollManualControls();
  const q=cleanHHMM(document.getElementById('rollTime').value);if(!q){showToast('時間格式請輸入 HHMM');return}
  const base=absMs(currentDate,q.h+q.m/60),zones={stay:[],incident:[],away:[]};availabilityEventsCache=new Map();
  allNamedPeople().filter(p=>!p.ignore).sort((a,b)=>(a.rosterOrder??a.index)-(b.rosterOrder??b.index)).forEach(p=>{
-  const id=personId(p),r=resolvedPerson(id,base),events=r.events,red=events.filter(e=>e.assignment&&['guard','duty'].includes(e.kind)),blue=events.filter(e=>e.kind==='blue'),yellow=events.filter(e=>e.assignment&&['yellow','standby'].includes(e.kind)),island=rollIslandCategory(id,base),away=rollAwayCategory(id,base),common={p,emoji:rollNearEmoji(id,base),conflict:r.conflict};
-  const labels=items=>[...new Set(items.map(e=>e.reason+' '+shortRange(e.s,e.e)))].join('、');
-  if(away&&events.some(e=>e.kind==='absent')){zones.away.push({...common,group:away.group,note:'',kind:'absent'});return}
-  if(red.length){const guard=red.find(e=>e.kind==='guard'),lead=guard||red[0],group=guard?'衛哨':lead.reason||'勤務',note=guard?[...new Set(red.map(e=>e.kind==='guard'?e.reason.replace(/^衛哨\s*/, ''):e.reason+' '+shortRange(e.s,e.e)))].join('、'):labels(red);zones.incident.push({...common,group,note,kind:lead.kind});return}
-  if(blue.length){zones.incident.push({...common,group:'補休',note:labels(blue).replace(/(?:衛哨)?補休\s*/g,''),kind:'blue'});return}
-  if(yellow.length){zones.stay.push({...common,group:'應到',note:labels(yellow),kind:yellow.some(e=>e.kind==='standby')?'standby':'yellow'});return}
-  if(island){zones.incident.push({...common,group:island.group==='全島'?'島休':island.group,note:island.note,kind:island.kind||'callable'});return}
-  if(away){zones.away.push({...common,group:away.group,note:'',kind:'absent'});return}
-  if(r.kind==='callable'||r.kind==='overnight'){zones.incident.push({...common,group:'限制調度',note:r.reason,kind:r.kind});return}
-  zones.stay.push({...common,group:'應到',note:'',kind:'green'});
+  const id=personId(p),r=resolvedPerson(id,base),island=rollIslandCategory(id,base),away=rollAwayCategory(id,base),automatic=rollClassify(away,island,r),result=rollApplyManual(id,automatic);
+  const preview=rollHasManual(id)?{paint:{style:'',overlap:''},note:'',count:1}:rollPreview(id,base,result,r);zones[result.zone].push({p,emoji:rollNearEmoji(id,base),conflict:r.conflict,...result,preview});
  });
- const incidentOrder=g=>g==='補休'?0:g==='衛哨'?1:SYSTEMS.some(x=>x.name===g)?2:g==='上半島'?4:g==='下半島'?5:g==='島休'?6:g==='外宿'?7:g==='限制調度'?8:3;zones.incident.sort((a,b)=>incidentOrder(a.group)-incidentOrder(b.group));
+ const incidentOrder=g=>g==='臨時事故'?-1:g==='補休'?0:g==='衛哨'?1:SYSTEMS.some(x=>x.name===g)?2:g==='島休待收'?4:g==='今日島休'?5:g==='外宿'?7:g==='限制調度'?8:3;zones.incident.sort((a,b)=>incidentOrder(a.group)-incidentOrder(b.group));
  availabilityEventsCache=null;const incidentGroups=renderRollSection('rollIncident',zones.incident,true);renderRollSection('rollStay',zones.stay);renderRollSection('rollAway',zones.away,true);document.getElementById('rollIsland').innerHTML='';document.getElementById('rollStayHead').innerHTML=rollHeader('應到區',zones.stay,[]);document.getElementById('rollIncidentHead').innerHTML=rollHeader('事故區',zones.incident,incidentGroups);document.getElementById('rollAwayHead').innerHTML=rollAwayHeader(zones.away);document.getElementById('rollSummary').innerHTML='<span class="badge g">應到 '+zones.stay.length+'</span><span class="badge r">事故 '+zones.incident.length+'</span><span class="badge">返台 '+zones.away.length+'</span><span class="badge">總 '+(zones.stay.length+zones.incident.length+zones.away.length)+'</span>';
 }
 function renderSettings(){
@@ -919,7 +1229,7 @@ document.getElementById('applyLineImport').onclick=async()=>{if(!lineDraft||!ops
  for(const e of usable){const p=personById(e.personId);if(e.kind==='guard'){const [g,si]=e.target.split(':').map(Number),sh=settings.guardPoints[g]?.shifts[si];if(!sh){showToast('哨班已變動，請重新解析');return}day.guards.push({guardPoint:g,slot:si,person:p.name,personId:e.personId,start:absMs(date,Number(sh.start)),end:absMs(date,Number(sh.end)),type:sh.type})}else if(e.kind==='system'){const arr=day.systems[e.target].people;if(!arr.includes(e.personId))arr.push(e.personId)}else if(e.kind==='mealRide'){day.systems.meal_ride.base[e.slot]=e.personId}else if(e.kind==='duty'){const idx=+e.target.slice(5),template=settings.duties[idx];let duty=day.duties.find(d=>d.dutyIndex===idx);if(!duty){duty=day.duties.find(d=>d.dutyIndex===null||d.dutyIndex===undefined);const value={dutyIndex:idx,name:template?.name||e.label,paint:structuredClone(template?.paint||{}),outside:!!template?.outside,people:[]};if(duty)Object.assign(duty,value);else{duty=value;day.duties.push(duty)}}if(!duty.people.some(x=>x.id===e.personId))duty.people.push({id:e.personId,name:p.name})}}
  day.dutyCount=Math.max(Number(day.dutyCount)||0,day.duties.length);
  const islandIds=[...new Set(usable.filter(e=>e.kind==='island').map(e=>e.personId))],islandChanges=[],nextIslands=structuredClone(ops.data.islands);if(usable.some(e=>e.kind==='island')){for(let i=nextIslands.length-1;i>=0;i--){const r=nextIslands[i];if(r.date===date&&r.type!=='overnight'&&r.status!=='cancelled'){islandChanges.push({store:'islandRecords',remove:r.id});nextIslands.splice(i,1)}}for(const personId of islandIds){const now=new Date().toISOString(),row={id:ShionSchema.recordId(personId,date,'island_full'),date,type:'island_full',pool:ops.data.islands.find(r=>r.personId===personId&&r.date===date&&r.type!=='overnight')?.pool||'island',purpose:'leave',source:'duty314',personId,status:'active',createdAt:now,updatedAt:now,createdBy:ops.actor(),updatedBy:ops.actor()};nextIslands.push(row);islandChanges.push({store:'islandRecords',value:row})}}
- const stamp=new Date().toISOString();day.createdAt=day.createdAt||stamp;day.createdBy=day.createdBy||ops.actor();day.updatedAt=stamp;day.updatedBy=ops.actor();const canonical=structuredClone(day);canonical.island=[];if(canonical.special)for(const key of ['island_am','island_pm','island_full','overnight','standby','duty_watch'])delete canonical.special[key];if(await ops.write([{store:'dutyDays',value:{id:date,value:canonical}},...islandChanges])){schedule.days[date]=day;ops.data.days[date]=structuredClone(canonical);ops.data.islands=nextIslands;document.getElementById('lineImportModal').classList.remove('show');refreshAll();showToast('已套用 '+usable.length+' 筆'+(skipped?'，略過 '+skipped+' 筆未辨識項目':''))}};
+ const stamp=new Date().toISOString();day.createdAt=day.createdAt||stamp;day.createdBy=day.createdBy||ops.actor();day.updatedAt=stamp;day.updatedBy=ops.actor();const canonical=structuredClone(day);canonical.island=[];if(canonical.special)for(const key of ['island_am','island_pm','island_full','overnight','standby','duty_watch',...LEAVE_MANAGED_KEYS])delete canonical.special[key];if(await ops.write([{store:'dutyDays',value:{id:date,value:canonical}},...islandChanges])){schedule.days[date]=day;ops.data.days[date]=structuredClone(canonical);ops.data.islands=nextIslands;document.getElementById('lineImportModal').classList.remove('show');refreshAll();showToast('已套用 '+usable.length+' 筆'+(skipped?'，略過 '+skipped+' 筆未辨識項目':''))}};
 
 let dutyAnnualYear=+currentDate.slice(0,4),dutyAnnualScope='d1',dutyAnnualSize=3,dutyAnnualDetails=new Map();
 function dutyAnnualPeople(){return(ops.data.roster?.people||[]).filter(p=>p.name&&(dutyAnnualScope==='all'||p.departmentId==='d1')).sort((a,b)=>(a.rosterOrder??999999)-(b.rosterOrder??999999)||p.name.localeCompare(b.name,'zh-Hant'))}
@@ -928,7 +1238,7 @@ function dutyAnnualClock(ms){const d=new Date(ms),h=d.getHours(),m=d.getMinutes(
 function dutyAnnualIndex(dates){const index=new Map(),mark=(id,date,kind,label)=>{if(!id)return;const key=id+'|'+date;let r=index.get(key);if(!r){r={items:[],away:false,island:false};index.set(key,r)}if(kind==='away')r.away=true;else if(kind==='island')r.island=true;else r.items.push({kind,label})};const names=new Map();for(const p of ops.data.roster?.people||[]){const matches=names.get(p.name)||[];matches.push(p.id);names.set(p.name,matches)};
  for(const date of dates){const d=schedule.days[date];if(!d)continue;for(const g of d.guards||[]){if(!g.person&&!g.personId)continue;const match=names.get(g.person)||[],id=g.personId||(match.length===1?match[0]:'');let start=+g.start,end=+g.end;if(!Number.isFinite(start)||!Number.isFinite(end)){const sh=settings.guardPoints[g.guardPoint]?.shifts[g.slot];if(!sh)continue;start=absMs(date,Number(sh.start));end=absMs(date,Number(sh.end))}mark(id,date,g.type==='艱苦哨'?'hard':'guard',dutyAnnualClock(start)+'-'+dutyAnnualClock(end))}
  for(const key of ['day_agent','duty_watch']){const r=d.systems?.[key];if(!r)continue;for(const id of r.people||[])mark(id,date,key==='day_agent'?'agent':'watch',key==='day_agent'?'日代':r.handover?'值星上':'值星');if(key==='duty_watch'&&r.handover)for(const id of r.pmPeople||[])mark(id,date,'watch','值星下')}}
- const first=dates[0],last=dates.at(-1);for(const r of ops.data.leaves||[]){if(!r.personId||!r.startDate||!r.endDate||r.endDate<first||r.startDate>last)continue;let day=r.startDate<first?first:r.startDate,limit=r.endDate>last?last:r.endDate;while(day<=limit){mark(r.personId,day,'away');day=addDays(day,1)}}for(const [key,stamp] of Object.entries(ops.data.leaveConfig?.annualStamps||{}))if(stamp==='local'){const at=key.lastIndexOf('|'),date=key.slice(at+1);if(date>=first&&date<=last)mark(key.slice(0,at),date,'away')}
+ const first=dates[0],last=dates.at(-1);const bridge=readLeaveBridge();if(bridge)for(const date of dates)for(const id of bridge.stateFor(date).keys())mark(id,date,'away');
  for(const r of ops.data.islands||[])if(r.status==='active'&&r.type!=='overnight'&&r.date>=first&&r.date<=last)mark(r.personId,r.date,'island');return index}
 function renderDutyAnnual(){const canvas=document.getElementById('dutyAnnualCanvas'),scroll={x:canvas.scrollLeft,y:canvas.scrollTop},dates=dutyAnnualDates(),people=dutyAnnualPeople(),index=dutyAnnualIndex(dates);dutyAnnualDetails=index;document.getElementById('dutyAnnualYear').value=dutyAnnualYear;document.getElementById('dutyAnnualScope').value=dutyAnnualScope;document.getElementById('dutyAnnualSize').value=dutyAnnualSize;document.getElementById('dutyAnnualModal').dataset.size=dutyAnnualSize;document.getElementById('dutyAnnualStatus').textContent=dutyAnnualYear+'｜'+people.length+' 人';document.getElementById('dutyAnnualMonths').innerHTML=Array.from({length:12},(_,i)=>'<button type="button" data-duty-month="'+(i+1)+'">'+(i+1)+'月</button>').join('');let html='<table class="dutyAnnualTable"><thead><tr><th class="annualName">人員</th>'+dates.map(date=>'<th '+(date.endsWith('-01')?'data-duty-month-start="'+Number(date.slice(5,7))+'"':'')+'>'+date.slice(5).replace('-','/')+'</th>').join('')+'</tr></thead><tbody>';for(const p of people){html+='<tr><th class="annualName" title="'+escapeAttr(p.name)+'">'+escapeHtml(p.name)+'</th>';for(const date of dates){const c=index.get(p.id+'|'+date),items=c?.items||[],bg=c?.away?'away':c?.island?'island':'stay',details=items.map(x=>x.label).join('、');html+='<td class="'+bg+'"><button type="button" data-duty-annual-person="'+escapeAttr(p.id)+'" data-duty-annual-date="'+date+'" title="'+escapeAttr(date+'｜'+(c?.away?'不在':c?.island?'島休':'留守')+(details?'｜'+details:''))+'">'+items.slice(0,2).map(x=>'<span class="dutyAnnualTag '+x.kind+'">'+escapeHtml(x.label)+'</span>').join('')+(items.length>2?'<span class="dutyAnnualMore">…</span>':'')+'</button></td>'}html+='</tr>'}canvas.innerHTML=html+'</tbody></table>';canvas.scrollTo(scroll.x,scroll.y)}
 document.getElementById('openDutyAnnual').onclick=()=>{dutyAnnualYear=+currentDate.slice(0,4);renderDutyAnnual();document.getElementById('dutyAnnualModal').classList.add('show')};
@@ -976,7 +1286,7 @@ document.addEventListener('click',e=>{
     const idx=+document.getElementById('dutySettingSelect').value,m=+e.target.dataset.mask;
     settings.duties[idx].mask[m]=!settings.duties[idx].mask[m];saveSettings();renderDutySettingEditor(idx);renderSchedule();
   }
-  const checkPerson=e.target.closest('[data-checkperson]');if(checkPerson){const i=checkPerson.dataset.checkperson,dd=dayData(currentDate);dd.checks[i]=!dd.checks[i];saveSchedule();renderRollcall()}
+  const checkPerson=e.target.closest('[data-checkperson]');if(checkPerson){const i=checkPerson.dataset.checkperson;if(rollClickMode==='incident')rollToggleManual(i,currentDate);else{const dd=dayData(currentDate);dd.checks[i]=!dd.checks[i];saveSchedule();renderRollcall();}return;}
 });
 document.addEventListener('change',e=>{
   if(e.target.dataset.dutyPick!==undefined&&modalTarget?.kind==='dutyMulti'){e.target.checked?modalTarget.selected.add(e.target.dataset.dutyPick):modalTarget.selected.delete(e.target.dataset.dutyPick)}
@@ -1016,7 +1326,40 @@ document.getElementById('prevDay').onclick=()=>{currentDate=addDays(currentDate,
 document.getElementById('nextDay').onclick=()=>{currentDate=addDays(currentDate,1);document.getElementById('datePick').value=currentDate;renderSchedule();renderNewPages()};
 document.getElementById('todayBtn').onclick=()=>{currentDate=todayStr();document.getElementById('datePick').value=currentDate;renderSchedule();renderNewPages()};
 document.getElementById('tomorrowBtn').onclick=()=>{currentDate=addDays(todayStr(),1);document.getElementById('datePick').value=currentDate;renderSchedule();renderNewPages()};
-const dutyFiles=ShionData.fileActions({groups:['duty','island'],loaded:()=>{location.reload();return false;},beforeExport:async()=>{if(!await saveSchedule())throw Error('請重新載入後再匯出');}});document.getElementById('dutySave').onclick=()=>saveSchedule();document.getElementById('dutyExport').onclick=dutyFiles.export;document.getElementById('dutyImport').onclick=dutyFiles.load;
+// Duty backups stay independent; island snapshots retain the existing format.
+async function dutyExportLinked(){
+ try{
+  if(!await saveSchedule())throw Error('請重新載入後再匯出');
+  const pack=await ShionData.pack(['duty','island']),view=await ops.reloadPlanner();
+  pack.stores.islandRecords=view.islands;
+  const summaries={};
+  for(const [key,row]of Object.entries(view.planner.summaries||{})){
+   const v={};for(const field of WBPartitions.islandSummary)if(row[field]!=null)v[field]=row[field];
+   if(Object.keys(v).length)Object.defineProperty(summaries,key,{value:v,enumerable:true});
+  }
+  pack.stores.islandConfig=[{key:'main',value:{summaries}}];
+  await ShionData.exportPack(pack);
+ }catch(e){showToast(e.message);}
+}
+const dutyImportLinked=document.createElement('input');
+dutyImportLinked.type='file';dutyImportLinked.accept='.json,.zip,.wbk';dutyImportLinked.hidden=true;document.body.append(dutyImportLinked);
+dutyImportLinked.onchange=async e=>{
+ try{
+  const file=e.target.files[0];if(!file)return;
+  const pack=await ShionData.parseFile(file);ShionData.validate(pack);
+  const groups=pack.groups.filter(g=>['duty','island'].includes(g));
+  if(!groups.length)throw Error('備份不包含值星或島休分區');
+  const next={};for(const group of groups)for(const store of ShionSchema.GROUPS[group])next[store]=structuredClone(pack.stores[store]);
+  ShionData.validateRelations({...ShionData.snapshot(),...next});
+  if(!confirm('以備份取代「'+groups.map(g=>g==='duty'?'值星':'島休').join('、')+'」分區？其他分區保留。'))return;
+  await WhiteBirdDutySource.commit(ShionData.snapshot(),ops.data.leaveSource,next);location.reload();
+ }catch(error){alert(error.message);}finally{e.target.value='';}
+};
+document.getElementById('reloadPlannerSource').onclick=importLeaveBridgeForCurrentDay;
+document.getElementById('dutySave').onclick=()=>saveSchedule();
+document.getElementById('dutyExport').onclick=dutyExportLinked;
+document.getElementById('dutyImport').onclick=()=>dutyImportLinked.click();
+
 document.getElementById('systemMenuBtn').onclick=()=>document.getElementById('systemMenuModal').classList.add('show');
 document.getElementById('openTextExport').onclick=openTextExport;
 document.getElementById('textExportSelectAll').onclick=()=>document.querySelectorAll('[data-text-export-line]').forEach(x=>x.checked=true);
@@ -1029,6 +1372,9 @@ document.getElementById('carryRoutineDuty').onclick=carryRoutineDuties;
 document.getElementById('syncPersonnel').onclick=()=>syncPersonnel(true);
 document.getElementById('addTemporaryPerson').onclick=()=>{settings.people.push({source:'temporary',personId:'temp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',rank:'',buildName:'臨時人員',businessNames:[],note:'',noQuick:false,ignore:false,earlyIslandLeave:false,noOutside:false});saveSettings();renderPersonnelSettings()};
 document.getElementById('temporaryPeopleBody').addEventListener('click',e=>{if(e.target.dataset.tempDelete===undefined)return;const i=+e.target.dataset.tempDelete;settings.people.splice(i,1);saveSettings();renderPersonnelSettings();renderSchedule()});
+document.getElementById('rollCheckMode').onclick=()=>rollSetMode('check');
+document.getElementById('rollIncidentMode').onclick=()=>rollSetMode('incident');
+document.getElementById('rollManualClear').onclick=rollClearManual;
 document.getElementById('rollNow').onclick=()=>{document.getElementById('rollTime').value=hhmmNow();dayData(currentDate).checks={};saveSchedule();renderRollcall()};
 document.getElementById('refreshRoll').onclick=()=>{dayData(currentDate).checks={};saveSchedule();renderRollcall()};
 document.getElementById('dutySettingSelect').addEventListener('change',()=>renderDutySettingEditor(+document.getElementById('dutySettingSelect').value));
@@ -1056,12 +1402,52 @@ document.getElementById('guardRestView').addEventListener('change',renderGuardRe
 document.getElementById('dailyDutyReset').onclick=()=>{if(systemTimeTarget){const {key,period}=systemTimeTarget;delete sysDay(currentDate,key).overrides[period];activeDailyRecord()}else if(dailyDutyTarget!==null){const rec=activeDailyRecord();rec.paint=structuredClone(settings.duties[rec.dutyIndex]?.paint||{})}saveSchedule();renderDailyDuty();refreshAll()};
 document.getElementById('dailyDutyView').addEventListener('change',renderDailyDuty);document.getElementById('dailyDutyName').addEventListener('input',e=>{if(dailyDutyTarget===null)return;dayData(currentDate).duties[dailyDutyTarget].name=e.target.value;saveSchedule()});document.getElementById('dailyDutyGrid').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-daily-slot]');if(!c)return;e.preventDefault();dailyDutyDragging=true;paintDailyDuty(c)});document.getElementById('dailyDutyGrid').addEventListener('pointerover',e=>{const c=e.target.closest('[data-daily-slot]');if(c&&dailyDutyDragging)paintDailyDuty(c)});document.addEventListener('pointerup',()=>{if(dailyDutyDragging){dailyDutyDragging=false;saveSchedule();renderSchedule();renderNewPages()}});
 
-function islandEvents(id,ds){const p=personById(id),base=new Date(ds+'T00:00:00').getTime(),events=[],push=(start,end,kind,reason,priority,group)=>events.push({s:base+start*60000,e:base+end*60000,kind,reason,priority,group,background:'island'});if(ops.islandIds(ds,'island_full').includes(id))push(p?.earlyIslandLeave?360:480,1440+460,'callable','全島・限制調度',40,'全島');if(ops.islandIds(ds,'island_am').includes(id))push(p?.earlyIslandLeave?360:460,840,'callable','上半島・限制調度',40,'上半島');if(ops.islandIds(ds,'island_pm').includes(id))push(840,1440+460,'callable','下半島・限制調度',40,'下半島');if(ops.islandIds(ds,'overnight').includes(id)){push(1080,1440+360,'overnight','外宿',60,'外宿');push(1440+360,1440+460,'callable','外宿待收假',60,'外宿')}return events}
-function rollIslandCategory(id,base){const ds=ymd(new Date(base)),ev=[...islandEvents(id,addDays(ds,-1)),...islandEvents(id,ds)].filter(e=>e.s<=base&&base<e.e).sort((a,b)=>b.priority-a.priority);const e=ev[0];return e?{group:e.group,note:e.reason,kind:e.kind}:null}
-function manpowerEvents(identity,fromDs,toDs){const p=personById(identity)||personByName(identity),id=personId(p),name=p?.name||identity,out=[];for(let o=-2;o<=2;o++){const ds=addDays(fromDs,o),dd=dayData(ds);dd.guards.forEach(g=>{if(g.personId?g.personId===id:g.person===name){const off=Number(settings.guardPoints?.[g.guardPoint]?.offset)||0,delta=Math.round(off*60)*60000,key=ds+':guard:'+g.guardPoint+':'+g.slot;out.push({s:g.start+delta,e:g.end+delta,kind:'guard',reason:'衛哨 '+(settings.guardPoints[g.guardPoint]?.name||'')+' '+shortRange(g.start+delta,g.end+delta),priority:110,assignment:true,assignmentType:'guard',assignmentKey:key});out.push(...guardRestEvents(ds,g).map(e=>({...e,assignment:true,assignmentType:'guard-rest',assignmentKey:key+':rest'})))}});dd.duties.forEach((r,i)=>{if(r.dutyIndex!==null&&dutyPeople(r).some(x=>x.id?x.id===id:x.name===name))out.push(...dutyRecordEvents(ds,r).map(e=>({...e,assignmentKey:ds+':duty:'+i})))});if(p)out.push(...specialIntervalsFor(id,ds),...systemEventsFor(id,ds),...islandEvents(id,ds))}return out}
+let islandPlanCache=new Map(),islandPlanIslands=null,islandPlanView=null;
+function islandPlan(id){
+ if(islandPlanIslands!==ops.data.islands||islandPlanView!==ops.data.leaveView){islandPlanCache.clear();islandPlanIslands=ops.data.islands;islandPlanView=ops.data.leaveView;}
+ const manual=!!personById(id)?.earlyIslandLeave,key=id+'|'+Number(manual);
+ const p=ops.data.leaveView?.planner,traffic=[...(p?.trafficRules?.system||[]),...(p?.trafficRules?.custom||[])],byDate=new Map(),rank={island_am:1,island_pm:2,island_full:3},labels={island_am:'上半島',island_pm:'下半島',island_full:'全島'};
+ const mine=(ops.data.islands||[]).filter(r=>r.personId===id&&r.status!=='cancelled'&&rank[r.type]),stamp=mine.map(r=>r.date+'|'+r.type).sort().join(';'),cached=islandPlanCache.get(key);
+ if(cached?.stamp===stamp)return cached.plan;
+ for(const r of mine){const old=byDate.get(r.date);if(!old||rank[r.type]>rank[old.type])byDate.set(r.date,r);}
+ const info=new Map(),blocks=[];
+ for(const ds of [...byDate.keys()].sort()){
+  const r=byDate.get(ds),yesterday=addDays(ds,-1),prior=byDate.get(yesterday),previous=!!prior&&prior.type!=='island_am',slot=p?.cells?.[id+'|'+yesterday]?.transportSlot;
+  const rule=slot==null?null:traffic.find(r=>String(r.slot??r.id)===String(slot)||String(r.id)===String(slot));
+  const returned=!!(rule?.returnFlag&&(rule.planeType||rule.shipType||['civil','c130','ship'].includes(rule.applicationType))),joined=previous||returned;
+  const start=joined?360:r.type==='island_pm'?840:manual?360:r.type==='island_full'?480:460,reason=joined?(previous?'連續島休':'休收接島休'):manual&&r.type!=='island_pm'?'提早假':'';
+  const value={marked:true,joined,previous,returned,start,reason};info.set(ds,value);
+  const base=new Date(ds+'T00:00:00').getTime(),s=base+start*60000,bodyEnd=base+(r.type==='island_am'?840:1440)*60000,end=r.type==='island_am'?bodyEnd:base+1880*60000,last=blocks.at(-1);
+  // Merge the actual leave span, including midnight. A prior AM-only leave
+  // ends at 1400 and cannot bridge to the following day.
+  if(last&&previous&&ds===addDays(last.lastDate,1)&&s<=last.end){last.lastDate=ds;last.bodyEnd=bodyEnd;last.end=end;last.days.push(ds);if(!last.types.includes(labels[r.type]))last.types.push(labels[r.type]);}
+  else blocks.push({id:id+'|'+ds,start:s,bodyEnd,end,firstDate:ds,lastDate:ds,days:[ds],types:[labels[r.type]],label:labels[r.type]+(reason?'（'+reason+'）':'')});
+ }
+ const text=ds=>ds.slice(5).replace('-','/');for(const block of blocks)if(block.days.length>1)block.label='連續島休（'+(block.firstDate.slice(0,4)===block.lastDate.slice(0,4)?text(block.firstDate)+'～'+text(block.lastDate):block.firstDate+'～'+block.lastDate)+'）';
+ const plan={info,blocks};islandPlanCache.set(key,{stamp,plan});return plan;
+}
+function islandStartInfo(id,ds){return islandPlan(id).info.get(ds)||{marked:false,joined:false,previous:false,returned:false,start:480,reason:''};}
+function islandEvents(id,ds){
+ const base=new Date(ds+'T00:00:00').getTime(),limit=base+86400000,events=[];
+ for(const block of islandPlan(id).blocks){
+  if(block.start<limit&&block.bodyEnd>base)events.push({s:block.start,e:block.bodyEnd,kind:'callable',reason:block.label+'・限制調度',priority:40,group:block.types.length===1?block.types[0]:'連續島休',phase:'current',sourceDate:block.firstDate,background:'island',islandTypes:block.types,blockLabel:block.label,islandBlockKey:block.id+':current'});
+  if(block.bodyEnd<limit&&block.end>base&&block.bodyEnd<block.end)events.push({s:block.bodyEnd,e:block.end,kind:'callable',reason:'島休待收至0720',priority:40,group:'島休待收',phase:'waiting',sourceDate:block.lastDate,background:'island',islandTypes:block.types,blockLabel:'待收至0720',islandBlockKey:block.id+':waiting'});
+ }
+ if(ops.islandIds(ds,'overnight').includes(id)){events.push({s:base+1080*60000,e:base+1800*60000,kind:'overnight',reason:'外宿',priority:60,group:'外宿',phase:'overnight',sourceDate:ds,background:'island'},{s:base+1800*60000,e:base+1900*60000,kind:'callable',reason:'外宿待收假',priority:60,group:'外宿',phase:'overnight',sourceDate:ds,background:'island'});}
+ return events;
+}
+function rollIslandCategory(id,base){
+ const ds=ymd(new Date(base)),events=[...islandEvents(id,addDays(ds,-1)),...islandEvents(id,ds)].filter(e=>e.s<=base&&base<e.e).sort((a,b)=>b.priority-a.priority||Number(b.phase==='current')-Number(a.phase==='current'));
+ const e=events[0];if(!e)return null;
+ if(e.phase==='overnight')return{group:e.group,note:e.reason,kind:e.kind};
+ if(e.phase==='waiting')return{group:'島休待收',note:'待收至0720',kind:e.kind};
+ return{group:'今日島休',note:e.blockLabel,kind:e.kind};
+}
+
+function manpowerEvents(identity,fromDs,toDs){const p=personById(identity)||personByName(identity),id=personId(p),name=p?.name||identity,out=[];for(let o=-2;o<=2;o++){const ds=addDays(fromDs,o),dd=dayData(ds);dd.guards.forEach(g=>{if(g.personId?g.personId===id:g.person===name){const off=Number(settings.guardPoints?.[g.guardPoint]?.offset)||0,delta=Math.round(off*60)*60000,key=ds+':guard:'+g.guardPoint+':'+g.slot;out.push({s:g.start+delta,e:g.end+delta,kind:'guard',reason:'衛哨 '+(settings.guardPoints[g.guardPoint]?.name||'')+' '+shortRange(g.start+delta,g.end+delta),priority:110,assignment:true,assignmentType:'guard',assignmentKey:key});out.push(...guardRestEvents(ds,g).map(e=>({...e,assignment:true,assignmentType:'guard-rest',assignmentKey:key+':rest'})))}});dd.duties.forEach((r,i)=>{if(r.dutyIndex!==null&&dutyPeople(r).some(x=>x.id?x.id===id:x.name===name))out.push(...dutyRecordEvents(ds,r).map(e=>({...e,assignmentKey:ds+':duty:'+i})))});if(p)out.push(...specialIntervalsFor(id,ds),...systemEventsFor(id,ds),...islandEvents(id,ds))}const seen=new Set();return out.filter(e=>{if(!e.islandBlockKey)return true;if(seen.has(e.islandBlockKey))return false;seen.add(e.islandBlockKey);return true;})}
 let availabilityEventsCache=null;
-function resolvedPerson(identity,ms){const ds=ymd(new Date(ms)),cacheKey=identity+'|'+ds;let candidate=availabilityEventsCache?.get(cacheKey);if(!candidate){candidate=manpowerEvents(identity,addDays(ds,-1),addDays(ds,1));availabilityEventsCache?.set(cacheKey,candidate)}const events=candidate.filter(e=>e.s<=ms&&ms<e.e),assignments=events.filter(e=>e.assignment),severity=e=>['duty','guard'].includes(e.kind)?3:2;assignments.sort((a,b)=>severity(b)-severity(a));const passive=events.filter(e=>!e.assignment).sort((a,b)=>b.priority-a.priority);if(!events.length)return{kind:'green',willAttend:true,reason:'可用',events:[],conflict:false,assignment:false};const chosen=assignments[0]||passive[0],names=[...new Set(assignments.map(e=>e.reason))],keys=new Set(assignments.map(e=>e.assignmentKey||e.reason)),blocked=passive.some(e=>['absent','overnight','callable'].includes(e.kind)),standby=assignments.some(e=>e.systemKey==='standby'),outside=assignments.some(e=>e.outside),p=personById(identity)||personByName(identity),standbyGuard=standby&&assignments.some(e=>e.kind==='guard')&&new Date(ms).getHours()>=8&&new Date(ms).getHours()<21;return{kind:chosen.kind,willAttend:assignments.length?false:STATE_DEFS[chosen.kind].willAttend,reason:assignments.length?names.join('、'):chosen.reason,events,assignment:assignments.length>0,conflict:keys.size>1||!!(assignments.length&&blocked)||!!(standby&&outside)||!!standbyGuard}}
-function aggregatePerson(identity,s,e){const rank={green:0,standby:1,yellow:2,callable:3,blue:2,absent:4,overnight:4,guard:6,duty:6},reasons=new Set();let best=null,conflict=false;for(let m=s;m<e;m+=600000){const r=resolvedPerson(identity,m);if(!best||(r.assignment&&!best.assignment)||(r.assignment===best.assignment&&rank[r.kind]>rank[best.kind]))best=r;reasons.add(r.reason);conflict||=r.conflict}return{kind:best?.kind||'green',assignment:!!best?.assignment,reasons:[...reasons],conflict}}
+function resolvedPerson(identity,ms){const ds=ymd(new Date(ms)),candidate=availabilityEventsFor(identity,ds);const events=candidate.filter(e=>e.s<=ms&&ms<e.e),assignments=events.filter(e=>e.assignment),severity=e=>['duty','guard'].includes(e.kind)?3:2;assignments.sort((a,b)=>severity(b)-severity(a));const passive=events.filter(e=>!e.assignment).sort((a,b)=>b.priority-a.priority);if(!events.length)return{kind:'green',willAttend:true,reason:'可用',events:[],conflict:false,assignment:false};const chosen=assignments[0]||passive[0],names=[...new Set(assignments.map(e=>e.reason))],keys=new Set(assignments.map(e=>e.assignmentKey||e.reason)),blocked=passive.some(e=>['absent','overnight','callable'].includes(e.kind)),standby=assignments.some(e=>e.systemKey==='standby'),outside=assignments.some(e=>e.outside),p=personById(identity)||personByName(identity),standbyGuard=standby&&assignments.some(e=>e.kind==='guard')&&new Date(ms).getHours()>=8&&new Date(ms).getHours()<21;return{kind:chosen.kind,willAttend:assignments.length?false:STATE_DEFS[chosen.kind].willAttend,reason:assignments.length?names.join('、'):chosen.reason,events,assignment:assignments.length>0,conflict:keys.size>1||!!(assignments.length&&blocked)||!!(standby&&outside)||!!standbyGuard}}
+
 
 document.getElementById('datePick').value=currentDate;
 document.getElementById('rollTime').value=hhmmNow();

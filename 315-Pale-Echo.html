@@ -1,8 +1,400 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142536"><title>Pale Echo</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142536"><title>Pale Echo · R21</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0c1521;color:#e9f2fc;font:16px/1.5 system-ui}main{max-width:800px;margin:30px auto;padding:0 16px}header{display:flex;gap:12px;align-items:center;justify-content:space-between}h1{font-size:25px;font-weight:500;letter-spacing:3px}a{color:#c7d8e9;text-decoration:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:35px 0}button,.choose{font:inherit;padding:10px 17px;background:#213d53;border:1px solid #58748e;border-radius:7px;color:inherit;cursor:pointer}button:disabled{opacity:.4}.choose input{position:absolute;width:1px;height:1px;opacity:0}.choose:focus-within{outline:2px solid white}#status,#zipInfo{color:#b4c9da;font-size:14px;white-space:pre-wrap}.error{color:#ffb8b8!important}[hidden]{display:none!important}
-</style><script src="./whitebird-users.js"></script><script src="./whitebird-core.js"></script></head><body><main><header><h1>Pale Echo</h1><button data-shion-identity onclick="ShionUsers.show()">登入</button><a href="310-主控台.html" aria-label="返回">↩</a></header><div class="actions"><label class="choose">選擇檔案<input id="zipFile" type="file" accept=".zip,application/zip"></label><button id="zipExport" disabled>產生檔案</button><button id="zipImport">接收</button></div><div id="zipInfo"></div><div id="status" role="status"></div></main><script>
-(function(){'use strict';const $=id=>document.getElementById(id);let file,busy=false;const load=()=>WhiteBird.load('shion-qr.js','ShionQR');
+.archive-dialog{width:min(760px,95vw);max-height:90dvh;overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #58748e;border-radius:12px;background:#142536;color:#e9f2fc;font:15px/1.6 system-ui}.archive-dialog::backdrop{background:#030a14cf}.archive-dialog h2{margin:0;font-size:21px}.archive-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.archive-dialog button{font:inherit}.archive-hint{color:#aac1d4;font-size:13px}.archive-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #35516a}.archive-row span{overflow-wrap:anywhere}.archive-row small{color:#a9bfd0;white-space:nowrap}.archive-row button{padding:6px 12px}#archiveSummary,#archiveStatus{white-space:pre-wrap;overflow-wrap:anywhere}#archiveList{margin-top:12px}@media(max-width:480px){.archive-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}.archive-row small{grid-column:1;grid-row:auto}.archive-row button{grid-column:2;grid-row:1/3}}</style><script src="./whitebird-users.js?v=20261207-17"></script><script src="./whitebird-core.js?v=20261207-15"></script></head><body><main><header><h1>Pale Echo · R21</h1><button data-shion-identity onclick="ShionUsers.show()">登入</button><a href="310-主控台.html" aria-label="返回">↩</a></header><div class="actions"><label class="choose">選擇檔案<input id="zipFile" type="file" accept=".zip,.7z,application/zip,application/x-7z-compressed"></label><button id="zipExport" disabled>產生檔案</button><button id="zipImport">接收</button><button id="archiveOpen" data-wb-cap="qr">開啟壓縮檔</button></div><div id="runtimeState" role="status">R21 接收器：初始化中</div><div id="zipInfo"></div><div id="status" role="status"></div></main><dialog id="archiveDialog" class="archive-dialog" data-wb-cap="qr"><div class="archive-head"><h2>開啟壓縮檔 · 1207.16</h2><button id="archiveClose" type="button" aria-label="關閉">×</button></div><p class="archive-hint">ZIP／7z；壓縮檔與解壓總量各上限64MB，不支援密碼。檔案只在本機處理。</p><button id="archivePick" type="button">選擇壓縮檔</button><input id="archiveFile" type="file" accept=".zip,.7z,application/zip,application/x-7z-compressed" hidden><p id="archiveSummary"></p><p id="archiveStatus" role="status" aria-live="polite"></p><div id="archiveList"></div></dialog><script>
+(function(){'use strict';const runtime=document.getElementById('runtimeState');try{
+if(!window.WhiteBird||!window.WBAccess)throw Error('請將本頁放在原工具資料夾，與 whitebird-core.js、whitebird-users.js 同一層。');
+WhiteBird.addCSS("qr-transfer","#shionQR[hidden]{display:none!important}#shionQR{position:fixed;inset:0;z-index:10000;background:rgba(3,10,18,.85);display:flex;align-items:center;justify-content:center;padding:18px;color:#e9f2fc;font:15px/1.6 system-ui,\"Microsoft JhengHei\",sans-serif}#shionQR *{box-sizing:border-box}#shionQR .qr-panel{width:min(980px,100%);max-height:94dvh;overflow:auto;background:#142536;border:1px solid #57738a;border-radius:16px;padding:22px}#shionQR .qr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;background:#142536;z-index:2;padding:10px 0}#shionQR h2{margin:0;font-size:22px}#shionQR h3{font-size:16px;margin:12px 0}#shionQR p{margin:10px 0;color:#aec6da}#shionQR button,#shionQR select{font:inherit;color:#e9f2fc;background:#274961;border:1px solid #7090a7;border-radius:8px;padding:9px 12px;margin:4px 7px 4px 0;cursor:pointer}#shionQR button:disabled{opacity:.4;cursor:default}#shionQR .qr-primary{background:#24685a;border-color:#7bcab2}#shionQR input[type=file]{display:none}#shionQR .qr-box{padding:14px;background:#0d1c2a;border:1px solid #35516a;border-radius:10px;margin:12px 0}#shionQR #qrMessage{white-space:pre-line;color:#a5dfcc}#shionQR #qrMessage.error{color:#ffb1b1}#shionQR .qr-preview{display:grid;grid-template-columns:1fr 1fr;gap:12px}#shionQR .qr-tile{padding:12px;background:#1c3347;border:1px solid #466279;border-radius:8px;text-align:center}#shionQR .qr-tile canvas{display:block;width:min(100%,240px);height:auto;margin:0 auto 6px;image-rendering:pixelated}#shionQR video{width:100%;max-height:45dvh;object-fit:contain;background:#050d14;border-radius:8px}#shionQR video[hidden]{display:none}#shionQR .qr-progress{font-size:26px;font-weight:700;color:#93dec6}#shionQR progress{width:100%;height:18px;accent-color:#7dd8b7}#shionQR .qr-small{font-size:13px;color:#a4bcd0}#shionQR #qrMissing{max-height:120px;overflow:auto;word-break:break-word}#shionQR #qrFilesLog{white-space:pre-line;max-height:180px;overflow:auto}#shionQR .qr-results{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shionQR .qr-results div{background:#182d3e;padding:8px;border-radius:5px}#shionQR [hidden]{display:none!important}@media(max-width:620px){#shionQR{padding:6px}#shionQR .qr-panel{padding:14px;max-height:97dvh;border-radius:10px}#shionQR .qr-head{top:-14px}#shionQR h2{font-size:19px}#shionQR .qr-preview{gap:7px}#shionQR .qr-tile{padding:7px}#shionQR button{padding:10px}#shionQR select{max-width:100%}}@media print{#shionQR{display:none!important}}\n#shionQR #qrPhotoEditor{border:1px solid #6c91ad;background:#0c1c2a;border-radius:10px;padding:14px;margin:14px 0;scroll-margin-top:70px}#shionQR .qr-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px}#shionQR .qr-editor-stage{height:420px;max-height:52dvh;min-height:200px;width:100%;overflow:hidden;background:#08121d;border-radius:6px}#shionQR .qr-editor-stage canvas{display:block;touch-action:none;cursor:crosshair}#shionQR [data-result]{white-space:pre-line;color:#9be2c4;margin-top:8px}#shionQR [data-result].error{color:#ffc49b}#shionQR .qr-file-row{padding:5px 0;border-bottom:1px solid #344d60}#shionQR .qr-file-row button{font-size:13px;padding:5px 9px}#shionQR #qrFilesLog{max-height:220px}#shionQR [data-photo]{width:100%}@media(max-width:620px){#shionQR #qrPhotoEditor{padding:9px}#shionQR .qr-editor-stage{height:340px;max-height:44dvh}#shionQR .qr-editor-tools button{margin-right:3px;padding:8px 10px}}\n\n#shionQR .qr-editor-stage{position:relative}#shionQR .qr-editor-stage canvas{position:absolute;inset:0;width:100%;height:100%}#shionQR [data-photo]{margin-right:0}\n\n#shionQR #qrScannerText{display:block;width:100%;height:100px;resize:vertical;padding:12px;background:#0a1622;color:#e9f2fc;border:2px solid #658aa6;border-radius:8px;font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}#shionQR #qrScannerText:focus{outline:2px solid #93dec6}#shionQR .qr-results div{overflow-wrap:anywhere}#shionQR #qrSummary{grid-template-columns:1fr}#shionQR #qrSummary button{font-size:13px;padding:5px 9px}\n\n#shionQR #qrMessage,#shionQR #qrScannerStatus{white-space:pre-wrap;overflow-wrap:anywhere}\n\n#shionQR #qrScannerBox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n#shionQR #qrScannerBox[hidden],#shionQR #qrScannerBox [hidden]{display:none!important}\n#shionQR #qrScannerBox>h3{order:0;flex-basis:100%;margin:6px 0}\n#shionQR .qr-scanner-modes{order:1;flex-basis:100%;display:flex;gap:8px}\n#shionQR .qr-scanner-modes button{flex:1;margin:0}\n#shionQR .qr-scanner-direct,#shionQR #qrScannerText{order:2;box-sizing:border-box;width:100%;flex-basis:100%;margin:0}\n#shionQR .qr-scanner-direct{padding:18px 12px;border:1px solid #4b718c;border-radius:10px;background:#152b3c;color:#deefff;outline-offset:3px;touch-action:manipulation}\n#shionQR #qrScannerBox>button{order:3;margin:0}\n#shionQR #qrScannerStatus{order:4;flex-basis:100%;margin:4px 0}\n\n#shionQR .qr-scanner-feedback{order:3;flex-basis:100%;width:100%;padding:8px 0}\n#shionQR .qr-scanner-feedback p{margin:0 0 7px;font-variant-numeric:tabular-nums;color:#c6e5ff}\n#shionQR .qr-scanner-feedback progress{width:100%;height:14px;accent-color:#53b4e9}\n#shionQR .qr-scanner-feedback[data-state=valid] p{color:#9be0b4}\n#shionQR .qr-scanner-feedback[data-state=valid] progress{accent-color:#49b67c}\n#shionQR .qr-scanner-feedback[data-state=error] p{color:#ffadad}\n#shionQR .qr-scanner-feedback[data-state=error] progress{accent-color:#df7373}\n#shionQR #qrScannerBox>button{order:4}\n#shionQR #qrScannerStatus{order:5}\n");
+/* 神諭知音 QR 資料搬運格式 v1。所有資料在裝置內處理。 */
+(function(g){'use strict';
+const CHUNK=600,MAX_BYTES=1200000,MAX_ZIP_BYTES=12*1024*1024,MAX_TRANSFER=MAX_ZIP_BYTES+4096,MAX_PARTS=Math.ceil(MAX_TRANSFER/CHUNK),MAX_JSON=20000000,MAX_EXTRACT=64*1024*1024;
+const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function crc(a){let n=0xffffffff;for(const b of a)n=table[(n^b)&255]^(n>>>8);return((n^0xffffffff)>>>0).toString(16).padStart(8,'0')}
+function b64(a){let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+function bytes(s){if(!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s))throw Error('QR 編碼損壞');return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function parse(s){if(typeof s!=='string'||!/^SQR[12]\|/.test(s))return null;if(s.length>1000)throw Error('QR 分段過長');const p=s.split('|');if(p.length!==7||! /^[a-f0-9]{64}$/.test(p[1])||! /^[a-f0-9]{8}$/.test(p[5]))throw Error('QR 分段格式不正確');const total=Number(p[2]),index=Number(p[3]),size=Number(p[4]);if(![total,index,size].every(Number.isSafeInteger)||size<1||size>(p[0]==='SQR1'?MAX_BYTES:MAX_TRANSFER)||total!==Math.ceil(size/CHUNK)||total>MAX_PARTS||index<1||index>total)throw Error('QR 分段編號或大小不正確');const data=bytes(p[6]),expected=index===total?size-(total-1)*CHUNK:CHUNK;if(data.length!==expected||crc(data)!==p[5])throw Error('QR 分段檢查失敗，請重新掃描');return{format:p[0],id:p[1],total,index,size,data:p[6]}}
+function split(data,format){const id=g.ShionHash.sha256(data),total=Math.ceil(data.length/CHUNK),parts=[];for(let i=0;i<total;i++){const a=data.subarray(i*CHUNK,(i+1)*CHUNK);parts.push([format,id,total,i+1,data.length,crc(a),b64(a)].join('|'))}return{id,total,size:data.length,parts,data,format}}
+async function encode(pack){let result;if(g.ShionBackup)result=await g.ShionBackup.encode(pack);else{const zip=new g.JSZip();zip.file('backup.json',JSON.stringify(pack));result={data:await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:9}})}}const data=result.data;if(data.length>MAX_BYTES)throw Error('所選資料太大，請分區或改用ZIP檔案交換');return{...split(data,'SQR1'),groups:pack.groups,exportedAt:pack.exportedAt,compression:result.method,compressionWarning:result.warning,baselineBytes:result.baselineBytes};}
+async function encodeZIP(file){if(!file||! /\.(zip|7z)$/i.test(file.name))throw Error('請選擇 ZIP／7z 檔案');if(file.size<1||file.size>MAX_ZIP_BYTES)throw Error('壓縮檔必須介於 1 byte 與 12 MB，請將較大的資料分包');const data=new Uint8Array(await file.arrayBuffer()),exportedAt=new Date().toISOString(),meta=new TextEncoder().encode(JSON.stringify({name:file.name,exportedAt}));if(meta.length>4092)throw Error('檔名過長');const envelope=new Uint8Array(4+meta.length+data.length);new DataView(envelope.buffer).setUint32(0,meta.length);envelope.set(meta,4);envelope.set(data,4+meta.length);return{...split(envelope,'SQR2'),filename:file.name,zipSize:data.length,exportedAt,groups:[]}}
+function collect(session,p){if(session.id!==p.id||session.total!==p.total||session.size!==p.size||(session.format||'SQR1')!==p.format)throw Error('這不是同一批資料');if(session.parts[p.index]){if(session.parts[p.index]!==p.data)throw Error('同一編號的 QR 內容不一致');return false}session.parts[p.index]=p.data;session.updatedAt=Date.now();return true}
+function missing(s){const r=[];for(let i=1;i<=s.total;i++)if(!s.parts[i])r.push(i);return r}
+async function assembleZIP(s){if(missing(s).length)throw Error('尚未收齊所有 QR');if(s.size<1||s.size>MAX_TRANSFER)throw Error('資料大小超過限制');const all=new Uint8Array(s.size);for(let i=1;i<=s.total;i++){const part=bytes(s.parts[i]);if(part.length!==(i===s.total?s.size-(s.total-1)*CHUNK:CHUNK))throw Error('分段大小不正確');all.set(part,(i-1)*CHUNK)}if(g.ShionHash.sha256(all)!==s.id)throw Error('整包資料檢查失敗，請重新收集');if((s.format||'SQR1')==='SQR1')return{data:all,filename:'310-QR資料-'+s.id.slice(0,8)+'.zip',format:'SQR1'};if(all.length<5)throw Error('通用 ZIP 封裝不完整');const len=new DataView(all.buffer).getUint32(0);if(len<1||len>4092||4+len>=all.length)throw Error('通用 ZIP 封裝不正確');const meta=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(all.subarray(4,4+len)));if(typeof meta.name!=='string'||!meta.name||! /\.(zip|7z)$/i.test(meta.name))throw Error('壓縮檔名不正確');return{data:all.slice(4+len),filename:meta.name,exportedAt:meta.exportedAt,format:'SQR2'}}
+async function inspectZIP(data){const {entries}=await g.WBArchive.read(data);return{entries,files:entries.map(e=>({name:e.name,size:e.data.length}))};}
+async function extract(item,name,limit=MAX_EXTRACT){const e=item.entries?.find(e=>e.name===name);if(!e)throw Error('找不到檔案');if(e.data.length>limit)throw Error('解壓內容超過限制');return e.data.slice();}
+async function backup(item){let pack;if(g.ShionBackup)pack=await g.ShionBackup.readZIP(item.data);else{const contents=await inspectZIP(item.data);if(contents.files.length!==1||!/\.json$/i.test(contents.files[0].name))throw Error('此ZIP不是可匯入的舊備份，請更新工具後再試');const raw=await extract(contents,contents.files[0].name,MAX_JSON);pack=JSON.parse(new TextDecoder().decode(raw));}g.ShionData.validate(pack);return pack}
+async function assemble(s){const item=await assembleZIP(s);return{...item,pack:await backup(item)}}
+let dbPromise;
+function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('OracleShion:QR',1);r.onupgradeneeded=()=>r.result.createObjectStore('sessions',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(Error('此環境無法保存掃描進度'))});return dbPromise}
+async function operation(mode,act){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('sessions',mode),r=act(tx.objectStore('sessions'));let result;r.onsuccess=()=>result=r.result;r.onerror=()=>reject(r.error);tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error('無法保存掃描進度'))})}
+const sessions={list:()=>operation('readonly',s=>s.getAll()),put:v=>operation('readwrite',s=>s.put(v)),remove:id=>operation('readwrite',s=>s.delete(id))};
+g.ShionQRCodec={CHUNK,MAX_BYTES,MAX_ZIP_BYTES,MAX_PARTS,MAX_EXTRACT,parse,encode,encodeZIP,collect,missing,assemble,assembleZIP,inspectZIP,extract,backup,sessions,crc};
+})(window);
+
+/* HID reception: preserve frame bytes and validate CRC before accepting. */
+(function(g){'use strict';
+function readFrames(raw,final=false){
+ const codec=g.ShionQRCodec,text=String(raw).replace(/[\x00\x02\x03\x1d\s\uFEFF]/g,'').replace(/\][A-Za-z][0-9]/g,'');
+ const texts=[],errors=[];let rest=text;
+ while(rest){
+  const at=rest.search(/SQR[12]\|/);
+  if(at<0){if(final)errors.push(/[\u0080-\uFFFF]/.test(rest)?'接收到非英文字元，請切換英文輸入法後重掃。':'找不到 SQR1／SQR2 標頭，請確認掃描內容及掃描槍鍵盤設定。');break;}
+  if(at){errors.push('標頭前有非預期內容，請檢查掃描槍前綴設定。');rest=rest.slice(at);}
+  const header=/^SQR[12]\|[a-f0-9]{64}\|(\d+)\|(\d+)\|(\d+)\|[a-f0-9]{8}\|/.exec(rest);
+  if(!header){const following=rest.slice(5).search(/SQR[12]\|/);if(following>=0){errors.push('上一段標頭不完整或已改變，請重掃。');rest=rest.slice(following+5);continue;}if(final)errors.push(/[\u0080-\uFFFF]/.test(rest)?'接收到非英文字元，請切換英文輸入法後重掃。':'標頭不完整或格式已改變，請檢查英文輸入法、Caps Lock 及掃描槍鍵盤設定。');break;}
+  const total=Number(header[1]),index=Number(header[2]),size=Number(header[3]),chunk=codec.CHUNK;
+  if(![total,index,size].every(Number.isSafeInteger)||size<1||total<1||total>codec.MAX_PARTS||total!==Math.ceil(size/chunk)||index<1||index>total){errors.push('分段編號或大小不正確，請重掃。');rest=rest.slice(header[0].length);continue;}
+  const count=index===total?size-(total-1)*chunk:chunk,length=header[0].length+4*Math.ceil(count/3),following=rest.slice(header[0].length).search(/SQR[12]\|/);
+  if(following>=0&&header[0].length+following<length){errors.push('上一段只收到部分內容，請重掃該段。');rest=rest.slice(header[0].length+following);continue;}
+  if(rest.length<length){if(final)errors.push('內容未收完整：收到 '+rest.length+'／'+length+' 字元，請重掃。');break;}
+  const frame=rest.slice(0,length);
+  try{if(!codec.parse(frame))throw Error('無法辨識分段');texts.push(frame);}catch(e){errors.push(e.message+'；請確認英文輸入法、Caps Lock 及掃描槍鍵盤設定。');}
+  rest=rest.slice(length);
+ }
+ return{texts,errors,pending:rest};
+}
+class ScannerInput{
+ constructor(box,accept,status){
+  this.box=box;this.accept=accept;this.status=status;this.queue=Promise.resolve();this.epoch=0;this.active=false;this.composing=false;
+  box.innerHTML='<h3>接收</h3><textarea id="qrScannerText" aria-label="接收框" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""></textarea><button id="qrScannerFocus">接收</button><button id="qrScannerSubmit">送入</button><p id="qrScannerStatus" class="qr-small" role="status"></p>';
+  this.input=box.querySelector('textarea');this.hint=box.querySelector('#qrScannerStatus');box.querySelector('#qrScannerFocus').onclick=()=>this.focus();box.querySelector('#qrScannerSubmit').onclick=()=>this.flush();
+  this.input.oninput=()=>this.changed();this.key=e=>this.keydown(e);
+  this.input.oncompositionstart=()=>{this.composing=true;clearTimeout(this.timer);this.report('請先切換英文輸入法，再重新掃描。',true);};
+  this.input.oncompositionend=()=>{this.composing=false;this.changed();};
+ }
+ static readFrames(raw,final=false){return readFrames(raw,final);}
+ report(text,error=false){this.hint.textContent=text;this.status('掃描槍：'+text,error);}
+ focus(){this.input.focus({preventScroll:true});}
+ start(){if(this.active)return this.focus();this.active=true;this.epoch++;this.box.hidden=false;document.addEventListener('keydown',this.key,true);this.focus();this.report('已啟用，請使用英文輸入法。');}
+ stop(){this.active=false;this.epoch++;clearTimeout(this.timer);this.composing=false;document.removeEventListener('keydown',this.key,true);this.input.value='';this.box.hidden=true;}
+ keydown(e){
+  if(!this.active)return;
+  if(e.isComposing||(e.keyCode===229&&e.key?.length!==1)){clearTimeout(this.timer);this.report('請先切換英文輸入法，再重新掃描。',true);return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Escape')return;
+  const target=e.target;if(target!==this.input&&target?.matches('input,textarea,[contenteditable=true]'))return;
+  if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();if(this.input.value)this.flush();else this.focus();return;}
+  if(target!==this.input&&e.key.length===1){e.preventDefault();e.stopImmediatePropagation();this.input.value+=e.key;this.focus();this.changed();}
+ }
+ changed(){
+  clearTimeout(this.timer);if(!this.active||this.composing)return;
+  if(this.input.value.length>32768){this.report('接收內容過長，請清空本次接收後重掃。',true);return;}
+  this.hint.textContent='接收中：'+this.input.value.length+' 字元';
+  this.timer=setTimeout(()=>{if(this.active&&!this.composing)this.consume(false);},300);
+ }
+ flush(){clearTimeout(this.timer);if(!this.active)return;if(this.composing){this.report('請先切換英文輸入法，再重新掃描。',true);return;}this.consume(true);this.focus();}
+ consume(final){
+  const raw=this.input.value;if(!raw)return;
+  if(raw.length>32768){this.report('接收內容過長，請清空本次接收後重掃。',true);return;}
+  const result=readFrames(raw,final);
+  // Retain a rejected/incomplete scan for inspection or copying. A new frame
+  // can still be received after it; readFrames detects the next header.
+  if(result.texts.length)this.input.value=result.pending;
+  if(result.texts.length||result.errors.length)this.enqueue(result.texts,result.errors);
+  else if(result.pending)this.hint.textContent='接收中：'+raw.length+' 字元（等待完整內容）';
+ }
+ enqueue(texts,errors=[]){
+  const epoch=this.epoch;
+  this.queue=this.queue.then(async()=>{
+   if(!this.active||epoch!==this.epoch)return;
+   const r=texts.length?await this.accept(texts):{added:0,duplicates:0,other:0,errors:[]};
+   if(!this.active||epoch!==this.epoch)return;
+   const failures=[...errors,...r.errors];if(r.other)failures.push('有 '+r.other+' 筆不是本工具的分段。');
+   const summary='新增 '+r.added+'、重複 '+r.duplicates;
+   this.report(summary+(failures.length?'；'+[...new Set(failures)].join('；'):''),!!failures.length);
+  }).catch(e=>{if(this.active&&epoch===this.epoch)this.report(e.message||'接收失敗，請重掃。',true);});
+  return this.queue;
+ }
+}
+// R16: retain key-up evidence when Android omits repeated shifted keydowns.
+// Native text remains the preferred candidate. Every candidate is CRC checked.
+// R21: retain key-up evidence when Android omits repeated shifted keydowns.
+// Native text remains the preferred candidate. Every candidate is CRC checked.
+class CompatScannerInput extends ScannerInput{
+ constructor(box,accept,status){
+  super(box,accept,status);this.resetCapture();this.upKey=e=>this.keyup(e);
+  this.input.onpaste=()=>this.resetCapture();
+  const clear=document.createElement('button');clear.textContent='清空本次接收';clear.onclick=()=>{this.epoch++;clearTimeout(this.timer);this.input.value='';this.resetCapture();this.lastDiagnostic=null;this.focus();this.report('r20 本次接收已清空；已收到的分段保留。');};this.clearButton=clear;box.append(clear);
+  this.copyDiagnostic=document.createElement('button');this.copyDiagnostic.textContent='複製接收診斷';this.copyDiagnostic.onclick=()=>this.copyReport();box.append(this.copyDiagnostic);
+ }
+ resetCapture(){this.downBuffer='';this.rawUpBuffer='';this.pairBuffer='';this.compatBuffer='';this.shiftBuffer='';this.pressed=new Map();this.recent=null;this.finishing=false;this.captureOverflow=false;this.shiftHeld=false;this.shiftPulse=false;this.shiftSeen=false;this.shiftDowns=0;this.shiftUps=0;this.orphans=[];this.shiftGlyphs=new Map();}
+ physical(e){return e.code&&e.code!=='Unidentified'?e.code:e.keyCode&&e.keyCode!==229?'#'+e.keyCode:String(e.key||'').toLowerCase();}
+ isShift(e){return e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight';}
+ orphanGlyph(e,id,shift){
+  if(!this.shiftSeen)return e.key;
+  const observed=this.shiftGlyphs.get(id+'|'+(shift?1:0));if(observed!==undefined)return observed;
+  // SQR uses ASCII. The key-up glyph is unshifted on the affected phone.
+  // Shift pulses supply separate event evidence; every candidate still needs CRC.
+  if(/^[a-z]$/i.test(e.key)){const caps=!!e.getModifierState?.('CapsLock');return shift!==caps?e.key.toUpperCase():e.key.toLowerCase();}
+  const unshifted='`1234567890-=[]\\;\',./',shifted='~!@#$%^&*()_+{}|:"<>?';
+  const at=unshifted.indexOf(e.key);if(at>=0)return shift?shifted[at]:e.key;
+  return e.key;
+ }
+ start(){const was=this.active;super.start();if(!was)document.addEventListener('keyup',this.upKey,true);this.report('r20 已啟用，請使用英文輸入法。');}
+ stop(){document.removeEventListener('keyup',this.upKey,true);super.stop();this.resetCapture();}
+ allowed(e){const t=e.target;return this.active&&!(t!==this.input&&t?.matches('input,textarea,[contenteditable=true]'));}
+ printable(e){return !e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key?.length===1;}
+ schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>{if(this.active&&!this.composing)this.consume(this.finishing);},this.finishing?120:300);}
+ keydown(e){
+  if(!this.allowed(e))return;
+  if(this.isShift(e)){this.shiftSeen=true;this.shiftHeld=true;this.shiftPulse=true;this.shiftDowns++;this.schedule();return;}
+  if(e.isComposing||(e.keyCode===229&&e.key?.length!==1)){clearTimeout(this.timer);this.report('請切換英文輸入法後重掃。',true);return;}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Escape')return;
+  if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();this.finishing=true;this.schedule();this.focus();return;}
+  if(e.key==='Backspace'||e.key==='Delete'){this.resetCapture();return;}
+  if(!this.printable(e))return;
+  // Native editor selection/beforeinput events must not erase independent HID
+  // evidence during a scan. Reset only on explicit clear, paste or editing keys.
+  if(this.downBuffer.length<65536){const id=this.physical(e),queue=this.pressed.get(id)||[],shift=!!(this.shiftHeld||this.shiftPulse||e.shiftKey);queue.push(e.key);this.pressed.set(id,queue);this.downBuffer+=e.key;this.shiftGlyphs.set(id+'|'+(shift?1:0),e.key);}else this.captureOverflow=true;
+  if(!this.directMode&&e.target!==this.input){e.preventDefault();e.stopImmediatePropagation();this.input.value+=e.key;this.focus();}
+  this.schedule();
+ }
+ keyup(e){
+  if(!this.allowed(e))return;
+  if(this.isShift(e)){this.shiftHeld=false;this.shiftUps++;this.schedule();return;}
+  if(this.printable(e)&&this.pairBuffer.length<65536){
+   const id=this.physical(e),queue=this.pressed.get(id),down=queue?.shift();if(queue&&!queue.length)this.pressed.delete(id);
+   const actual=down===undefined?e.key:down;
+   // Only the immediately preceding same physical key supplies an alternate
+   // glyph for a keyup without keydown. Never case-fold the payload globally.
+   const alternate=down===undefined&&this.recent?.id===id?this.recent.glyph:actual;
+   const shift=!!(this.shiftHeld||this.shiftPulse),fromShift=down===undefined?this.orphanGlyph(e,id,shift):down;
+   if(down===undefined&&this.orphans.length<32)this.orphans.push({at:this.pairBuffer.length,code:id,up:e.key,shift,repeat:alternate,shiftCandidate:fromShift});
+   this.rawUpBuffer+=e.key;this.pairBuffer+=actual;this.compatBuffer+=alternate;this.shiftBuffer+=fromShift;this.recent={id,glyph:alternate};this.shiftPulse=false;
+  }else if(this.printable(e))this.captureOverflow=true;
+  this.schedule();
+ }
+ changed(){
+  clearTimeout(this.timer);if(!this.active||this.composing)return;
+  if(this.input.value.length>65536||this.captureOverflow){this.report('接收內容過長，請清空本次接收後重掃。',true);return;}
+  this.hint.textContent='r20 接收中：'+this.input.value.length+' 字元';this.schedule();
+ }
+ flush(){clearTimeout(this.timer);if(!this.active)return;if(this.composing){this.report('請切換英文輸入法後重掃。',true);return;}this.consume(true);this.focus();}
+ consume(final){
+  if(!this.active)return;
+  const channels=[...(this.directMode?[]:[['一般輸入',this.input.value]]),['按鍵接收',this.downBuffer],['配對接收',this.pairBuffer],['Shift補收',this.shiftBuffer],['相容接收',this.compatBuffer]].filter(x=>x[1]);
+  if(!channels.length)return;
+  if(channels.some(x=>x[1].length>65536)||this.captureOverflow){this.report('接收內容過長，請清空本次接收後重掃。',true);return;}
+  const results=channels.map(([name,text])=>({name,text,...readFrames(text,final)}));
+  // Wait if another frame is still arriving. A complete candidate can contain
+  // several scans; consume it atomically rather than clearing a partial tail.
+  const ready=results.filter(r=>r.texts.length&&!r.pending).sort((a,b)=>b.texts.length-a.texts.length||a.errors.length-b.errors.length);
+  const best=ready[0];
+  if(best){this.keepDiagnostic(results,best.name);this.input.value='';this.resetCapture();return this.enqueue(best.texts,best.errors,best.name);}
+  if(final){this.keepDiagnostic(results,'未通過');const detail=results.map(r=>r.name+' '+r.text.length+'字：'+([...new Set(r.errors)].join('；')||'仍有未收完整內容').replace('；不要提前按送入。','。'));this.report('未收進任何新分段。\n'+detail.join('\n'),true);}
+  else this.hint.textContent='r20 接收中：'+this.input.value.length+' 字元（等待完整分段）';
+ }
+ keepDiagnostic(results,selected){
+  this.lastDiagnostic={revision:'20261130-hid-r20',selected,shiftDowns:this.shiftDowns,shiftUps:this.shiftUps,orphans:this.orphans.map(x=>({...x})),channels:results.map(r=>({name:r.name,length:r.text.length,valid:r.texts.length,pending:r.pending.length,errors:r.errors,text:r.text})),rawKeyUps:this.rawUpBuffer};
+ }
+ async copyReport(){
+  try{g.WBAccess?.assert('qr');const text=JSON.stringify(this.lastDiagnostic||{revision:'20261130-hid-r20',message:'尚無已檢查的接收內容'},null,2);
+   if(g.navigator?.clipboard?.writeText)await g.navigator.clipboard.writeText(text);else{const el=document.createElement('textarea');el.value=text;document.body.append(el);el.focus();el.select();if(!document.execCommand('copy')){el.remove();throw Error('無法自動複製診斷');}el.remove();}
+   this.copyDiagnostic.textContent='診斷已複製';this.focus();
+  }catch(e){this.report('複製診斷失敗：'+e.message,true);}
+ }
+ enqueue(texts,errors=[],channel='一般輸入'){
+  const epoch=this.epoch;
+  this.queue=this.queue.then(async()=>{
+   if(!this.active||epoch!==this.epoch)return;
+   const r=await this.accept(texts);if(!this.active||epoch!==this.epoch)return;
+   const failures=[...errors,...r.errors];if(r.other)failures.push('有 '+r.other+' 筆不是本工具的分段。');
+   this.report('r20 '+channel+'：新增 '+r.added+'、重複 '+r.duplicates+(failures.length?'；'+[...new Set(failures)].join('；'):''),!!failures.length);
+  }).catch(e=>{if(this.active&&epoch===this.epoch)this.report(e.message||'接收失敗，請重掃。',true);});
+  return this.queue;
+ }
+}
+CompatScannerInput.revision='20261130-hid-r20';
+g.ShionScannerInput=CompatScannerInput;
+
+// Direct reception keeps HID evidence in memory; no editable element is focused.
+class DirectScannerInput extends CompatScannerInput{
+ constructor(box,accept,status){
+  super(box,accept,status);
+  this.directMode=true;this.timer=null;
+  const modes=document.createElement('div');modes.className='qr-scanner-modes';
+  this.directButton=document.createElement('button');this.directButton.type='button';this.directButton.textContent='直接接收';this.directButton.onclick=()=>this.setMode(true);
+  this.textButton=document.createElement('button');this.textButton.type='button';this.textButton.textContent='輸入框';this.textButton.onclick=()=>this.setMode(false);
+  modes.append(this.directButton,this.textButton);box.append(modes);
+  this.surface=document.createElement('div');this.surface.id='qrScannerDirect';this.surface.className='qr-scanner-direct';this.surface.tabIndex=0;this.surface.setAttribute('role','group');this.surface.setAttribute('aria-label','直接接收區');this.surface.textContent='直接掃描即可，無需點輸入框。';this.surface.onclick=()=>this.focus();box.append(this.surface);
+  box.querySelector('#qrScannerFocus').textContent='開始接收';
+  this.input.onblur=()=>{};
+  this.visibility=()=>{if(!this.active||!this.directMode)return;if(document.hidden)this.report('R21 畫面已離開，請暫停掃描；已收分段保留。');else{this.focus();this.report('R21 直接接收已就緒；未完成內容保留，可繼續或清空重掃。');}};
+  this.showMode();
+ }
+ showMode(){
+  this.input.hidden=this.directMode;this.surface.hidden=!this.directMode;
+  this.directButton.classList.toggle('qr-primary',this.directMode);this.textButton.classList.toggle('qr-primary',!this.directMode);
+  this.directButton.setAttribute('aria-pressed',String(this.directMode));this.textButton.setAttribute('aria-pressed',String(!this.directMode));
+ }
+ hasCapture(){return !!(this.input.value||this.downBuffer||this.pairBuffer||this.shiftBuffer||this.compatBuffer);}
+ resetCapture(){clearTimeout(this.timer);this.timer=null;super.resetCapture();}
+ setMode(direct){
+  if(this.directMode===direct){if(this.active)this.focus();return;}
+  if(this.hasCapture()&&!g.confirm('切換會清空尚未收進的內容；已收到的分段保留。繼續？'))return;
+  clearTimeout(this.timer);this.timer=null;this.input.value='';this.resetCapture();this.composing=false;this.directMode=direct;this.showMode();
+  if(this.active){this.focus();this.report(direct?'R21 直接接收已就緒，請掃描。':'R21 輸入框模式已就緒，請使用英文輸入法。');}
+ }
+ focus(){if(this.directMode&&this.surface)this.surface.focus({preventScroll:true});else super.focus();}
+ start(){const was=this.active;super.start();if(!was)document.addEventListener('visibilitychange',this.visibility);this.showMode();this.report(this.directMode?'R21 直接接收已就緒，請保持頁面在前景並掃描。':'R21 輸入框模式已就緒，請使用英文輸入法。');}
+ stop(){document.removeEventListener('visibilitychange',this.visibility);super.stop();this.timer=null;}
+ allowed(e){if(document.hidden)return false;if(this.directMode&&e.target===this.input)return false;return super.allowed(e);}
+ keydown(e){
+  if(!this.allowed(e))return;
+  // Enter/Tab can still activate controls before a scan has begun.
+  if(this.directMode&&(e.key==='Enter'||e.key==='Tab')&&!this.hasCapture())return;
+  if(this.directMode&&this.printable(e)&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();}
+  super.keydown(e);
+ }
+ changed(){if(!this.directMode)super.changed();}
+ schedule(){
+  if(!this.directMode)return super.schedule();
+  // One idle watcher instead of cancelling/recreating a timer for every key.
+  this.lastEventAt=Date.now();
+  if(this.finishing){clearTimeout(this.timer);this.timer=null;}
+  if(this.timer!=null)return;
+  const tick=()=>{
+   this.timer=null;if(!this.active||!this.directMode||this.composing)return;
+   const remaining=(this.finishing?120:300)-(Date.now()-this.lastEventAt);
+   if(remaining>0){this.timer=setTimeout(tick,remaining);return;}
+   this.consume(this.finishing);
+  };
+  this.timer=setTimeout(tick,this.finishing?120:300);
+ }
+ flush(){clearTimeout(this.timer);this.timer=null;return super.flush();}
+ keepDiagnostic(results,selected){super.keepDiagnostic(results,selected);this.lastDiagnostic.mode=this.directMode?'直接接收':'輸入框';}
+}
+DirectScannerInput.revision='20261130-hid-r20';
+g.ShionScannerInput=DirectScannerInput;
+
+// Reception feedback is throttled independently of HID capture and validation.
+class ProgressScannerInput extends DirectScannerInput{
+ constructor(box,accept,status){
+  super(box,accept,status);
+  this.feedback=document.createElement('div');this.feedback.className='qr-scanner-feedback';
+  this.feedbackLabel=document.createElement('p');this.feedbackLabel.className='qr-small';
+  this.receiveBar=document.createElement('progress');this.receiveBar.setAttribute('aria-label','本次掃描字元接收進度');this.receiveBar.max=1;this.receiveBar.value=0;
+  this.feedback.append(this.feedbackLabel,this.receiveBar);box.append(this.feedback);
+  const clear=this.clearButton.onclick;this.clearButton.onclick=()=>{clear();this.waitingFeedback();};
+  this.waitingFeedback();
+ }
+ cancelFeedback(){clearTimeout(this.feedbackTimer);this.feedbackTimer=null;}
+ resetCapture(){this.cancelFeedback();super.resetCapture();}
+ waitingFeedback(){if(!this.feedback)return;this.feedback.dataset.state='waiting';this.feedbackLabel.textContent='等待掃描 · 已收到 0 字元';this.receiveBar.max=1;this.receiveBar.value=0;}
+ start(){const was=this.active;super.start();if(!was)this.waitingFeedback();}
+ setMode(direct){const before=this.directMode;super.setMode(direct);if(before!==this.directMode)this.waitingFeedback();}
+ stop(){this.cancelFeedback();super.stop();}
+ schedule(){
+  super.schedule();
+  if(this.active&&this.hasCapture()&&this.feedbackTimer==null)this.feedbackTimer=setTimeout(()=>{this.feedbackTimer=null;if(this.active&&!document.hidden&&this.hasCapture())this.showReceiving();},100);
+ }
+ receptionSize(){
+  const raw=[...(this.directMode?[]:[this.input.value]),this.downBuffer,this.pairBuffer,this.shiftBuffer,this.compatBuffer];
+  let received=0,known=null;
+  for(const value of raw){
+   const text=String(value||'').replace(/[\x00\x02\x03\x1d\s\uFEFF]/g,'').replace(/\][A-Za-z][0-9]/g,'');received=Math.max(received,text.length);
+   const at=Math.max(text.lastIndexOf('SQR1|'),text.lastIndexOf('SQR2|'));if(at<0)continue;
+   const tail=text.slice(at),m=/^SQR[12]\|[a-f0-9]{64}\|(\d+)\|(\d+)\|(\d+)\|[a-f0-9]{8}\|/.exec(tail);if(!m)continue;
+   const total=Number(m[1]),index=Number(m[2]),size=Number(m[3]),chunk=g.ShionQRCodec.CHUNK;
+   if(![total,index,size].every(Number.isSafeInteger)||size<1||total<1||total>g.ShionQRCodec.MAX_PARTS||total!==Math.ceil(size/chunk)||index<1||index>total)continue;
+   const bytes=index===total?size-(total-1)*chunk:chunk,expected=m[0].length+4*Math.ceil(bytes/3);
+   const candidate={received:tail.length,expected,index,total};if(!known||candidate.received>known.received)known=candidate;
+  }
+  return known||{received};
+ }
+ showReceiving(waiting=false){
+  if(!this.feedback)return;
+  const p=this.receptionSize();this.feedback.dataset.state='receiving';
+  if(p.expected&&p.received<=p.expected){
+   this.receiveBar.max=p.expected;this.receiveBar.value=p.received;
+   const stage=p.received===p.expected?'等待校驗':waiting?'等待後續字元':'接收中';
+   this.feedbackLabel.textContent='第 '+p.index+'／'+p.total+' 段 · '+stage+' '+p.received+'／'+p.expected+' 字元（'+Math.floor(p.received/p.expected*100)+'%）';
+  }else{
+   this.receiveBar.max=1;this.receiveBar.value=p.expected?1:0;
+   this.feedbackLabel.textContent='已收到 '+p.received+' 字元 · '+(p.expected?'等待多段校驗':waiting?'等待後續內容':'辨識標頭中');
+  }
+ }
+ consume(final){
+  this.cancelFeedback();if(this.active&&this.hasCapture())this.showReceiving(!final);
+  return super.consume(final);
+ }
+ keepDiagnostic(results,selected){
+  super.keepDiagnostic(results,selected);if(!this.feedback)return;
+  const passed=selected!=='未通過',chosen=results.find(r=>r.name===selected);
+  this.feedback.dataset.state=passed?'valid':'error';
+  if(passed){this.receiveBar.max=1;this.receiveBar.value=1;this.feedbackLabel.textContent='已通過校驗 · '+chosen.texts.length+' 段／'+chosen.text.length+' 字元';}
+  else this.feedbackLabel.textContent='未通過校驗 · 請查看下方訊息，清空後重掃';
+ }
+}
+ProgressScannerInput.revision='20261130-hid-r20';
+g.ShionScannerInput=ProgressScannerInput;
+
+})(window);
+/* 🥦資料搬運入口。僅在使用時載入壓縮傳輸、PDF、影像辨識插件。 */
+(function(g){'use strict';
+const base=WhiteBird.root,labels={personnel:'人事資料',leave:'休假資料',island:'島休資料',duty:'值星資料'},loads=new Map();let shell,worker,workerSerial=0,pending,scanRunning=false,stream,frameId=0,sessionMap=new Map(),activeId='',memoryOnly=false,decodeReady=false,forceMain=false,imageBusy=false,exportBusy=false,generation=0,pdfURL,output,verified=new Map(),photoEntries=[],editor,scanner,universal=false,cameraEpoch=0;
+const dateTime=t=>new Date(t).toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const $=id=>document.getElementById(id),sleep=()=>new Promise(r=>setTimeout(r,0));
+function download(content,name){if(g.ShionData)return g.ShionData.download(content,name);const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content])),a=document.createElement('a');a.href=url;a.download=name.replace(/[\\/]/g,'_');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const itemLabel=item=>item.id.slice(0,12);
+function script(name,globalName){return WhiteBird.load(name,globalName);}
+function message(text,error=false){text=String(text||'');$('qrMessage').textContent=error?(text||'無法完成：未提供錯誤原因。'):text.startsWith('掃描槍：')?text:/完成|通過/.test(text)?'完成':'…';$('qrMessage').classList.toggle('error',error);}
+function makeUI(){if(shell)return;WhiteBird.style('qr-transfer');shell=document.createElement('div');shell.id='shionQR';shell.dataset.wbCap='qr';shell.hidden=true;shell.innerHTML=`<div class="qr-panel" role="dialog" aria-modal="true" aria-labelledby="qrTitle"><div class="qr-head"><h2 id="qrTitle">Pale Echo · R21</h2><button id="qrClose" aria-label="關閉">×</button></div><div id="qrMessage" class="qr-box" role="status"></div>
+<div id="qrExport" hidden><p id="qrExportHelp" hidden></p><div id="qrExportInfo" class="qr-box"></div><label id="qrPDFBookLabel" hidden><select id="qrPDFBook" aria-label="分冊"></select></label><button id="qrMakePDF" class="qr-primary">產生檔案</button><button id="qrDownloadPDF" disabled>下載</button><button id="qrOpenPDF" disabled>列印</button><div><button id="qrPrev">←</button><span id="qrPage"></span><button id="qrNext">→</button></div><div id="qrPreview" class="qr-preview"></div></div>
+<div id="qrImport" hidden><div><button id="qrGun" class="qr-primary">接收</button><button id="qrCamera">相機</button><button id="qrStop" disabled>停止</button><button id="qrManualPhotos">選擇檔案</button><button id="qrSheets">整頁讀取</button><input id="qrSheetsInput" type="file" accept="image/*,.pdf,application/pdf" multiple hidden><input id="qrManualInput" type="file" accept="image/*" multiple hidden></div><div id="qrScannerBox" hidden></div><video id="qrVideo" muted playsinline hidden></video><p id="qrCameraHint" hidden></p><div id="qrSheetBox" class="qr-box" hidden><p id="qrSheetStatus" role="status" aria-live="polite"></p><div id="qrSheetLog" style="max-height:220px;overflow:auto"></div></div><div id="qrFilesLog"></div><div id="qrPhotoEditor" hidden></div><div class="qr-box"><label for="qrSession">批次</label><select id="qrSession"></select><button id="qrDelete">清除</button><div id="qrProgress" class="qr-progress"></div><progress id="qrProgressBar" value="0" max="1"></progress><p id="qrStorage" hidden></p><div id="qrMissing"></div><div id="qrSummary" class="qr-results"></div><button id="qrVerify" class="qr-primary" disabled>完成</button><button id="qrSaveZIP" disabled>下載</button><button id="qrToImport" disabled>套用</button></div></div></div>
+`;document.body.append(shell);
+$('qrPDFBook').onchange=()=>{if(!output)return;output.book=Number($('qrPDFBook').value);output.page=output.book*50;output.pdf=null;if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=null;$('qrDownloadPDF').disabled=$('qrOpenPDF').disabled=true;preview(0)};$('qrClose').onclick=close;$('qrMakePDF').onclick=makePDF;$('qrDownloadPDF').onclick=()=>{WBAccess.assert('qr');if(output?.pdf)download(output.pdf,output.pdfFilename)};$('qrOpenPDF').onclick=()=>{WBAccess.assert('qr');if(pdfURL)g.open(pdfURL,'_blank','noopener')};$('qrPrev').onclick=()=>preview(-1);$('qrNext').onclick=()=>preview(1);$('qrCamera').onclick=startCamera;$('qrGun').onclick=startScanner;$('qrSheets').onclick=()=>{if(imageBusy)return;stopScanner();stopCamera();$('qrSheetsInput').click();};$('qrSheetsInput').onchange=async e=>{const files=[...e.target.files];e.target.value='';await readSheets(files);};$('qrStop').onclick=()=>{sheetStop();stopScanner();stopCamera();message('接收已停止；掃描進度保留。')};$('qrManualPhotos').onclick=()=>{stopScanner();stopCamera();$('qrManualInput').click()};$('qrManualInput').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;const index=photoEntries.length;for(const file of files)photoEntries.push({file,boxes:[]});await openEditor(index)};$('qrSession').onchange=()=>{activeId=$('qrSession').value;renderSessions()};$('qrDelete').onclick=async()=>{const s=sessionMap.get(activeId);if(!s)return;if(!confirm('清除此批？'))return;sessionMap.delete(activeId);verified.delete(activeId);if(!memoryOnly)try{await g.ShionQRCodec.sessions.remove(activeId)}catch{memoryOnly=true}activeId=sessionMap.keys().next().value||'';renderSessions()};$('qrVerify').onclick=verify;$('qrSaveZIP').onclick=()=>{WBAccess.assert('qr');const v=verified.get(activeId);if(v)download(new Blob([v.data],{type:g.WBArchive.mime(g.WBArchive.kind(v.data))}),activeId.slice(0,12)+'.'+(g.WBArchive.kind(v.data)||'zip'))};$('qrToImport').onclick=()=>{const v=verified.get(activeId);if(!v?.pack)return;g.dispatchEvent(new CustomEvent('shion-qr-import',{detail:v.pack}));close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shell.hidden)close()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanRunning){stopCamera();message('畫面已離開，相機暫停；回來後可繼續掃描。')}});
+}
+async function ready(){await script('../vendor/jszip.min.js','JSZip');await script('sha256.min.js','ShionHash');await script('transfer-codec.js?v=20261017-backup2','ShionQRCodec');if(!universal)await script('../core/shion-backup.js?v=20261017-backup2','ShionBackup')}
+async function readSessions(){try{for(const s of await g.ShionQRCodec.sessions.list())if(s?.id&&s.parts&&s.total<=g.ShionQRCodec.MAX_PARTS)sessionMap.set(s.id,s)}catch{memoryOnly=true}if(!activeId||!sessionMap.has(activeId))activeId=[...sessionMap.values()].sort((a,b)=>b.updatedAt-a.updatedAt)[0]?.id||'';renderSessions()}
+function idForFilename(v){return String(v.filename||'資料備份').replace(/\.(zip|7z)$/i,'').replace(/[\\/]/g,'_')}
+function renderSessions(){const select=$('qrSession');select.replaceChildren();for(const s of [...sessionMap.values()].sort((a,b)=>b.updatedAt-a.updatedAt)){const o=document.createElement('option');o.value=s.id;o.textContent=s.id.slice(0,12)+' · '+Object.keys(s.parts).length+'/'+s.total;select.append(o);}select.value=activeId;const s=sessionMap.get(activeId),missing=s?g.ShionQRCodec.missing(s):[],v=verified.get(activeId);$('qrProgress').textContent=s?(s.total-missing.length)+'／'+s.total:'';$('qrProgressBar').max=s?.total||1;$('qrProgressBar').value=s?s.total-missing.length:0;$('qrStorage').textContent='';$('qrMissing').textContent=missing.length?'− '+missing.slice(0,150).join('、'):'';$('qrDelete').disabled=!s;$('qrVerify').disabled=!s||!!missing.length||!!v;$('qrSaveZIP').disabled=!v;$('qrToImport').hidden=universal;$('qrToImport').disabled=!v?.pack;$('qrSummary').replaceChildren();if(v?.contents){v.contents.files.forEach((file,i)=>{const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button');label.textContent=String(i+1).padStart(2,'0')+' · '+(file.size/1024).toFixed(1)+' KB ';button.textContent='下載';button.disabled=file.size>g.ShionQRCodec.MAX_EXTRACT;button.onclick=async()=>{button.disabled=true;try{WBAccess.assert('qr');const data=await g.ShionQRCodec.extract(v.contents,file.name);WBAccess.assert('qr');download(new Blob([data],{type:'application/octet-stream'}),file.name.split('/').pop());message('完成');}catch(e){message(e.message||'無法完成：未提供錯誤原因。',true);}finally{button.disabled=file.size>g.ShionQRCodec.MAX_EXTRACT;}};row.append(label,button);$('qrSummary').append(row);});}if(v?.backupPack){const button=document.createElement('button');button.textContent='下載';button.dataset.backupJson='true';button.onclick=()=>{WBAccess.assert('qr');download(new Blob([JSON.stringify(v.backupPack)],{type:'application/json'}),activeId.slice(0,12)+'.json');};$('qrSummary').append(button);}}
+async function acceptTexts(texts){WBAccess.assert('qr');let added=0,duplicates=0,other=0,errors=[];for(const text of texts){try{const p=g.ShionQRCodec.parse(text);if(!p){other++;continue}let s=sessionMap.get(p.id);if(!s){if(sessionMap.size>=10)throw Error('已有十批進度，請先刪除不需要的批次');s={format:p.format,id:p.id,total:p.total,size:p.size,parts:{},createdAt:Date.now(),updatedAt:Date.now()};sessionMap.set(p.id,s)}if(g.ShionQRCodec.collect(s,p))added++;else duplicates++;activeId=p.id;if(!memoryOnly)try{await g.ShionQRCodec.sessions.put(s)}catch{memoryOnly=true}}catch(e){errors.push(e.message)}}renderSessions();return{added,duplicates,other,errors}}
+async function verify(){WBAccess.assert('qr');const s=sessionMap.get(activeId);if(!s)return;const id=s.id,run=generation;$('qrVerify').disabled=true;message('正在檢查完整性與還原檔案…');try{const v=await g.ShionQRCodec.assembleZIP(s);if(universal){try{v.contents=await g.ShionQRCodec.inspectZIP(v.data);const files=v.contents.files;if(files.length===1&&/\.(wbk|json)$/i.test(files[0].name)){try{await script('../core/shion-backup.js?v=20261017-backup2','ShionBackup');const pack=await g.ShionBackup.readZIP(v.data);if(pack?.format==='OracleShion.ConsoleBackup'&&pack.version===3&&Array.isArray(pack.groups)&&pack.stores)v.backupPack=pack;}catch(e){v.backupError=e.message}}}catch(e){v.contentError=e.message}}else{try{v.pack=await g.ShionQRCodec.backup(v)}catch(e){v.contentError=e.message}}if(!sessionMap.has(id))return;verified.set(id,v);if(run!==generation||shell.hidden)return;WBAccess.assert('qr');renderSessions();message(universal?(v.backupPack?'資料備份已還原。請下載可匯入JSON，或下載完整壓縮檔交給新版工具載入。':'完整性檢查通過。可下載原檔，或取出內部檔案。'):v.pack?'完整性與備份檢查通過。可下載 ZIP，或選擇分區匯入。':'ZIP 已完整還原。'+v.contentError+'；可下載，或用 315 取出檔案。')}catch(e){if(run===generation&&!shell.hidden){renderSessions();message(e.message,true)}}}
+async function open(mode,groups){WBAccess.assert('qr');makeUI();stopScanner();stopCamera();editor?.close();shell.hidden=false;universal=mode.endsWith('-zip');const exporting=mode.startsWith('export'),run=++generation;$('qrExport').hidden=!exporting;$('qrImport').hidden=exporting;$('qrTitle').textContent='Pale Echo · R21';$('qrExportHelp').textContent='';$('qrToImport').hidden=universal;message('正在載入功能…');try{await ready();if(run!==generation||shell.hidden)return;WBAccess.assert('qr');if(exporting){await script('qrcode.min.js','QRCode');const pack=universal?null:await g.ShionData.pack(groups),item=universal?await g.ShionQRCodec.encodeZIP(groups):await g.ShionQRCodec.encode(pack);if(run!==generation||shell.hidden)return;WBAccess.assert('qr');if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=null;output={...item,pack,page:0,book:0};const books=Math.ceil(item.total/300);$('qrPDFBookLabel').hidden=books<=1;$('qrPDFBook').replaceChildren();for(let book=0;book<books;book++){const option=document.createElement('option');option.value=book;option.textContent=(book+1)+'／'+books;$('qrPDFBook').append(option)}$('qrDownloadPDF').disabled=$('qrOpenPDF').disabled=true;$('qrMakePDF').disabled=false;$('qrExportInfo').textContent=item.id.slice(0,12)+' · '+item.total+'張／'+Math.ceil(item.total/6)+'頁';await preview(0);message('資料已準備。'+(item.baselineBytes&&item.baselineBytes>item.size?'壓縮後由 '+Math.ceil(item.baselineBytes/600)+' 個減為 '+item.total+' 個🥦。':'')+(item.compressionWarning||'')+'請產生PDF，然後下載或開啟列印。')}else{await readSessions();$('qrCameraHint').textContent=g.isSecureContext?'相機需取得授權；掃描槍模式不需相機。':'目前網址不支援連續相機掃描；掃描槍與圖片辨識仍可使用。';message('可用掃描槍、相機、整頁讀取或圖片框選。已有進度可接續。')}}catch(e){message(e.message,true)}}
+async function startScanner(){if(imageBusy)return;stopCamera();editor?.close();const run=generation;try{await script('scanner-input.js','ShionScannerInput');if(run!==generation||shell.hidden)return;WBAccess.assert('qr');if(!scanner)scanner=new g.ShionScannerInput($('qrScannerBox'),acceptTexts,message);scanner.start();$('qrStop').disabled=false;message('掃描槍：r20 已啟用，請使用英文輸入法。')}catch(e){message(e.message,true)}}
+function stopScanner(){scanner?.stop();}
+function close(){sheetStop();generation++;stopScanner();editor?.close();stopCamera();stopWorker();imageBusy=false;if(shell){photoControls(false);shell.hidden=true;}}
+async function qrCanvas(text,scale=4){const c=document.createElement('canvas');await g.QRCode.toCanvas(c,text,{errorCorrectionLevel:'M',margin:4,scale,color:{dark:'#000000',light:'#ffffff'}});return c}
+async function preview(delta){if(!output)return;output.page=Math.max(0,Math.min(Math.ceil(output.total/6)-1,output.page+delta));$('qrPreview').replaceChildren();$('qrPage').textContent=(output.page+1)+'／'+Math.ceil(output.total/6)+' 頁';$('qrPrev').disabled=output.page===0;$('qrNext').disabled=output.page===Math.ceil(output.total/6)-1;for(let i=output.page*6;i<Math.min(output.total,output.page*6+6);i++){const tile=document.createElement('div');tile.className='qr-tile';tile.append(await qrCanvas(output.parts[i]));const label=document.createElement('div');label.textContent=(i+1)+'／'+output.total;tile.append(label);$('qrPreview').append(tile)}}
+function labelImage(lines){const c=document.createElement('canvas');c.width=1400;c.height=150;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#111';ctx.font='32px "Microsoft JhengHei", system-ui, sans-serif';lines.forEach((line,i)=>ctx.fillText(line,10,40+i*45,1380));return c.toDataURL('image/png')}
+async function makePDF(){WBAccess.assert('qr');if(!output||exportBusy)return;exportBusy=true;$('qrPDFBook').disabled=true;$('qrMakePDF').disabled=true;const run=generation,item=output;try{await script('jspdf.umd.min.js','jspdf');const pdf=new g.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});const code=item.id.slice(0,12);pdf.setProperties({title:code,subject:'',author:'',creator:'',keywords:''});const pages=Math.ceil(item.total/6),start=(item.book||0)*300,end=Math.min(item.total,start+300);for(let i=start;i<end;i++){WBAccess.assert('qr');if(run!==generation)throw Error('已停止');if(i%6===0){if(i>start)pdf.addPage();pdf.setFontSize(10);pdf.text(code+'   '+item.total+'   '+(Math.floor(i/6)+1)+'/'+pages,14,14);}const slot=i%6,x=slot%2===0?17:117,y=25+Math.floor(slot/2)*86,canvas=await qrCanvas(item.parts[i],8);WBAccess.assert('qr');if(run!==generation)throw Error('已停止');pdf.addImage(canvas.toDataURL('image/png'),'PNG',x,y,76,76,undefined,'FAST');pdf.setFontSize(9);pdf.text((i+1)+'/'+item.total,x+38,y+79,{align:'center'});message('…');await sleep();}WBAccess.assert('qr');if(run!==generation)return;item.pdf=pdf.output('blob');item.pdfFilename=code+(item.total>300?'-'+String((item.book||0)+1).padStart(3,'0'):'')+'.pdf';if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=URL.createObjectURL(item.pdf);$('qrDownloadPDF').disabled=$('qrOpenPDF').disabled=false;message('完成');}catch(e){message(e.message||'無法完成：未提供錯誤原因。',true);}finally{exportBusy=false;$('qrPDFBook').disabled=false;$('qrMakePDF').disabled=false;}}
+g.ShionLoadZXing=()=>script('zxing.min.js','ShionZXing');
+async function decoder(){if(decodeReady)return;try{if(forceMain||g.location.protocol==='file:')throw Error('main-thread fallback');worker=await WhiteBird.qrWorker();worker.onmessage=e=>{if(pending&&pending.id===e.data.id){const p=pending;pending=null;e.data.error?p.reject(Error(e.data.error)):p.resolve(e.data.texts)}};worker.onerror=()=>{const p=pending;pending=null;worker?.terminate();worker=null;decodeReady=false;forceMain=true;p?.reject(Error('影像辨識插件無法啟動，請重試照片讀取'))};decodeReady=true}catch{await script('jsQR.js','jsQR');await script('scan-image.js','ShionScanImage');decodeReady=true}}
+function stopWorker(){if(worker){worker.terminate();worker=null;decodeReady=false}if(pending){pending.reject(Error('讀取已停止'));pending=null}}
+async function decode(canvas,options={deep:true}){await decoder();const ctx=canvas.getContext('2d',{willReadFrequently:true}),img=ctx.getImageData(0,0,canvas.width,canvas.height);if(worker)return new Promise((resolve,reject)=>{const id=++workerSerial;pending={id,resolve,reject};worker.postMessage({id,data:img.data.buffer,width:img.width,height:img.height,options},[img.data.buffer])});await sleep();return g.ShionScanImage(img.data,img.width,img.height,options)}
+function draw(source,width,height,max){const c=document.createElement('canvas'),scale=Math.min(1,max/Math.max(width,height));c.width=Math.max(1,Math.round(width*scale));c.height=Math.max(1,Math.round(height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(source,0,0,c.width,c.height);return c}
+function photoControls(disabled){for(const id of ['qrManualPhotos','qrSheets','qrCamera','qrGun'])$(id).disabled=disabled;for(const b of $('qrFilesLog').querySelectorAll('button'))b.disabled=disabled}
+async function openEditor(index){if(imageBusy){message('請先停止照片讀取，再開啟框選畫布。');return}stopScanner();stopCamera();try{await script('photo-editor.js','ShionPhotoEditor');if(shell.hidden)return;if(!editor)editor=new g.ShionPhotoEditor($('qrPhotoEditor'),async(canvas,single)=>{if(imageBusy)throw Error('正在讀取其他影像');const run=++generation;imageBusy=true;photoControls(true);try{const texts=await decode(canvas,{deep:true,single});if(run!==generation)throw Error('讀取已停止');const r=await acceptTexts(texts);message('框選辨識：新增 '+r.added+'、重複 '+r.duplicates+(r.errors.length?'；'+r.errors.join('；'):''),!!r.errors.length);return r}finally{if(run===generation){imageBusy=false;photoControls(false);}}});await editor.open(photoEntries,index)}catch(e){message(e.message,true)}}
+function stopCamera(){cameraEpoch++;scanRunning=false;cancelAnimationFrame(frameId);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(shell){$('qrVideo').srcObject=null;$('qrVideo').hidden=true;$('qrStop').disabled=true;$('qrCamera').disabled=imageBusy;}stopWorker()}
+let sheetJob=null;
+function sheetStop(){if(sheetJob){sheetJob.controller.abort();generation++;stopWorker();}}
+function sheetLine(text){const row=document.createElement('div');row.className='qr-file-row';row.textContent=text;$('qrSheetLog').append(row);return row;}
+async function readSheets(files){WBAccess.assert('qr');if(imageBusy||!files.length)return;stopScanner();stopCamera();editor?.close();const job={controller:new AbortController(),run:++generation},seen=new Set(),summary={added:0,duplicates:0,failed:0,blank:0,pages:0};sheetJob=job;imageBusy=true;photoControls(true);$('qrStop').disabled=false;$('qrSheetBox').hidden=false;$('qrSheetLog').replaceChildren();$('qrSheetStatus').textContent='準備讀取…';const valid=()=>!job.controller.signal.aborted&&job.run===generation&&!shell.hidden;try{await script('sheet-reader.js','WBSheetReader');for(let f=0;f<files.length;f++){if(!valid())throw Error('讀取已停止');const file=files[f];sheetLine((f+1)+'．'+file.name);try{await g.WBSheetReader.read(file,async(canvas,page,pages)=>{if(!valid())throw Error('讀取已停止');summary.pages++;sheetLine('第'+page+'／'+pages+'頁');await g.WBSheetReader.scan(canvas,decode,async(slot,texts,blank)=>{if(!valid())throw Error('讀取已停止');WBAccess.assert('qr');$('qrSheetStatus').textContent='檔案 '+(f+1)+'／'+files.length+' · 第'+page+'／'+pages+'頁 · 第'+(slot+1)+'／6格';if(blank){summary.blank++;sheetLine('　'+(slot+1)+'：空白');return;}if(!texts.length){summary.failed++;sheetLine('　'+(slot+1)+'：未辨識，請重讀或框選');return;}for(const t of texts){try{const p=g.ShionQRCodec.parse(t);if(p)seen.add(p.id);}catch{}}
+const r=await acceptTexts(texts);summary.added+=r.added;summary.duplicates+=r.duplicates;if(r.errors.length||r.other){summary.failed++;sheetLine('　'+(slot+1)+'：'+(r.errors.join('；')||'不是可接收的分段'));}else sheetLine('　'+(slot+1)+'：'+(r.added?'已接收':'重複，已略過'));},job.controller.signal);},job.controller.signal);}catch(e){if(!valid())throw Error('讀取已停止');summary.failed++;sheetLine('　讀取失敗：'+(e.message||String(e)));}}
+if(valid()){for(const id of seen){if(!valid())break;const s=sessionMap.get(id);if(s&&!g.ShionQRCodec.missing(s).length&&!verified.has(id)){activeId=id;renderSessions();await verify();}}}}catch(e){sheetLine(e.message||'讀取已停止');}finally{if(sheetJob===job){sheetJob=null;imageBusy=false;photoControls(false);$('qrStop').disabled=true;const stopped=!valid();$('qrSheetStatus').textContent=(stopped?'已停止':'讀取完成')+' · '+summary.pages+'頁 · 新增 '+summary.added+'、重複 '+summary.duplicates+'、空白 '+summary.blank+'、待重讀 '+summary.failed;renderSessions();}}return summary;}
+
+async function startCamera(){if(scanRunning||imageBusy)return;stopScanner();editor?.close();const run=generation,token=++cameraEpoch;$('qrCamera').disabled=true;try{if(!g.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('此環境無法連續掃描；請使用 HTTPS／裝置自身 localhost，或從圖片辨識');await decoder();const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(run!==generation||token!==cameraEpoch||shell.hidden){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;const video=$('qrVideo');video.srcObject=stream;video.hidden=false;await video.play();scanRunning=true;$('qrStop').disabled=false;message('相機已啟動。對準 QR，順序不限；收到後可以移到下一個。');let last=0;const tick=async time=>{if(!scanRunning)return;if(time-last>700&&video.readyState>=2){last=time;try{const texts=await decode(draw(video,video.videoWidth,video.videoHeight,1400),{deep:false});if(!scanRunning)return;if(texts.length){const r=await acceptTexts(texts);if(r.added||r.errors.length)message('新增 '+r.added+' 個分段'+(r.errors.length?'；'+r.errors.join('；'):''),!!r.errors.length)}}catch(e){if(scanRunning){message(e.message,true);stopCamera();return}}}if(scanRunning)frameId=requestAnimationFrame(tick)};frameId=requestAnimationFrame(tick)}catch(e){if(token!==cameraEpoch||run!==generation)return;stopCamera();const friendly={NotAllowedError:'相機未獲授權。請在瀏覽器允許相機，或改從圖片辨識。',NotFoundError:'找不到相機，請改從圖片辨識。',NotReadableError:'相機無法使用，請關閉其他使用相機的 App 後重試。'};message(friendly[e.name]||e.message,true)}}
+g.addEventListener('whitebird-access-changed',()=>{if(!WBAccess.can('qr')){close();output=null;if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=null;}});
+g.ShionQR={revision:'20261207-qr-r21',open,close,acceptTexts,verify,readSheets,get output(){return output},get sessions(){return sessionMap},get activeId(){return activeId}};
+})(window);
+
+
+if(ShionQR.revision!=='20261207-qr-r21'||ShionScannerInput.revision!=='20261130-hid-r20')throw Error('接收器初始化版本不符。');runtime.textContent='R21 接收器已就緒（直接接收／輸入框）';}catch(e){runtime.textContent='R21 初始化失敗：'+e.message;runtime.className='error';}})();
+(function(){'use strict';const $=id=>document.getElementById(id);let file,busy=false;
 $('zipFile').onchange=e=>{file=e.target.files[0];$('zipExport').disabled=!file;$('zipInfo').textContent=file?(file.size/1024).toFixed(1)+' KB':'';$('status').textContent='';};
-async function open(mode){await WBAccess.ready;WBAccess.assert('qr');if(busy||mode==='export-zip'&&!file)return;busy=true;$('zipExport').disabled=true;try{await load();WBAccess.assert('qr');await ShionQR.open(mode,file);$('status').textContent='';}catch(e){$('status').textContent='無法完成';$('status').className='error';}finally{busy=false;$('zipExport').disabled=!file;}}
+async function open(mode){if(busy||mode==='export-zip'&&!file)return;busy=true;$('zipExport').disabled=true;try{if(!window.WBAccess)throw Error('同層缺少 whitebird-users.js');await WBAccess.ready;WBAccess.assert('qr');if(window.ShionQR?.revision!=='20261207-qr-r21'||window.ShionScannerInput?.revision!=='20261130-hid-r20')throw Error('R21 接收器尚未就緒，請查看上方訊息');await ShionQR.open(mode,file);$('status').textContent='';$('status').className='';}catch(e){$('status').textContent='R21：'+(e.message||'未提供錯誤原因');$('status').className='error';}finally{busy=false;$('zipExport').disabled=!file;}}
 $('zipExport').onclick=()=>open('export-zip');$('zipImport').onclick=()=>open('import-zip');})();
+
+
+
+/* Local archive entry. No QR round-trip or data import. */
+(function(g){'use strict';
+const $=id=>document.getElementById(id);let rows=[],epoch=0,busy=false;
+const dialog=$('archiveDialog'),input=$('archiveFile'),list=$('archiveList'),status=$('archiveStatus'),pick=$('archivePick');
+function clear(){epoch++;rows=[];list.replaceChildren();status.textContent='';status.classList.remove('error');$('archiveSummary').textContent='';}
+function controls(){input.disabled=pick.disabled=busy;}
+async function load(file){if(!file||busy)return;clear();const run=epoch;busy=true;controls();status.textContent='正在開啟 '+file.name+'…';try{await WBAccess.ready;WBAccess.assert('qr');if(file.size>WBArchive.MAX)throw Error('壓縮檔超過64MB');const archive=await WBArchive.read(new Uint8Array(await file.arrayBuffer()));WBAccess.assert('qr');if(run!==epoch||!dialog.open)return;rows=archive.entries;const total=rows.reduce((n,e)=>n+e.data.length,0);$('archiveSummary').textContent=file.name+' · '+archive.format.toUpperCase()+' · '+rows.length+'個檔案 · 解壓後 '+(total/1024).toFixed(1)+' KB';for(const [i,e]of rows.entries()){const line=document.createElement('div'),label=document.createElement('span'),size=document.createElement('small'),button=document.createElement('button');line.className='archive-row';label.textContent=e.name;size.textContent=e.data.length.toLocaleString()+' bytes';button.textContent='下載';button.type='button';button.dataset.archiveIndex=i;button.onclick=()=>{try{WBAccess.assert('qr');if(run!==epoch||!rows[i]||!dialog.open)throw Error('請重新開啟壓縮檔');const entry=rows[i],url=URL.createObjectURL(new Blob([entry.data],{type:'application/octet-stream'})),a=document.createElement('a');a.href=url;a.download=entry.name.split('/').pop();a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){status.textContent=error.message;status.classList.add('error');}};line.append(label,size,button);list.append(line);}status.textContent=rows.length?'已開啟，可逐個下載。下載後請自行放到需要的位置。':'壓縮檔中沒有檔案。';}catch(e){if(run===epoch&&dialog.open){rows=[];list.replaceChildren();status.textContent=e.message==='不支援此壓縮檔內容'?'此檔案含加密或不支援的內容；目前不支援密碼。':e.message||'無法開啟壓縮檔';status.classList.add('error');}}finally{busy=false;controls();input.value='';}}
+$('archiveOpen').onclick=async()=>{try{if(!g.WBAccess||!g.WBArchive)throw Error('請將本頁與原共用JS放在同一層');await WBAccess.ready;WBAccess.assert('qr');if(!dialog.open)dialog.showModal();if(busy)status.textContent='上一份壓縮檔仍在處理，請稍候。';}catch(e){$('status').textContent=e.message;$('status').className='error';}};
+pick.onclick=()=>{if(!busy)input.click();};input.onchange=()=>load(input.files[0]);$('archiveClose').onclick=()=>dialog.close();dialog.addEventListener('close',clear);dialog.addEventListener('cancel',clear);
+g.addEventListener('whitebird-access-changed',()=>{if(!WBAccess.can('qr')){clear();if(dialog.open)dialog.close();}});
+})(window);
+
 </script></body></html>
